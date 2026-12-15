@@ -1,0 +1,302 @@
+/* DAILY WORD — refined Scripture poster typography and composition */
+.daily-verse-preview,
+.daily-poster-full{
+  display:grid!important;
+  grid-template-rows:auto minmax(0,1fr) auto!important;
+  align-items:center!important;
+  justify-items:center!important;
+  gap:clamp(14px,2.2vw,24px)!important;
+  text-align:center!important;
+  isolation:isolate;
+}
+.daily-verse-preview{
+  min-height:360px!important;
+  padding:24px clamp(16px,3vw,34px)!important;
+}
+.daily-poster-full{
+  min-height:0!important;
+  height:auto!important;
+  max-height:78vh!important;
+  aspect-ratio:4/5!important;
+  padding:clamp(22px,4vw,38px) clamp(16px,3vw,30px)!important;
+}
+.daily-poster-brand{
+  position:relative;
+  z-index:1;
+  align-self:start!important;
+  margin:0 auto!important;
+}
+.daily-poster-brand img{
+  width:clamp(105px,14vw,140px)!important;
+  height:clamp(42px,6vw,56px)!important;
+  object-fit:contain!important;
+}
+.daily-poster-verse-area{
+  position:relative;
+  z-index:1;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:clamp(12px,2vw,20px)!important;
+  width:min(100%,900px)!important;
+  max-width:900px!important;
+  margin:auto!important;
+  padding:clamp(18px,3.4vw,34px) clamp(18px,4vw,42px)!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+  border-radius:18px!important;
+  background:rgba(18,13,10,.48)!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.16)!important;
+  -webkit-backdrop-filter:blur(3px);
+  backdrop-filter:blur(3px);
+}
+.daily-poster-light .daily-poster-verse-area{
+  border-color:rgba(83,54,31,.16)!important;
+  background:rgba(255,249,239,.84)!important;
+  box-shadow:0 12px 34px rgba(42,25,12,.12)!important;
+}
+.daily-poster-quote{
+  display:block!important;
+  width:100%!important;
+  max-width:760px!important;
+  margin:0 auto!important;
+  font-family:'Ranade',Georgia,serif!important;
+  font-size:clamp(18px,2.35vw,25px)!important;
+  font-weight:600!important;
+  line-height:1.55!important;
+  letter-spacing:.005em!important;
+  text-align:center!important;
+  text-wrap:pretty;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:none!important;
+  color:#fffaf4!important;
+  text-shadow:0 2px 10px rgba(0,0,0,.32)!important;
+}
+.daily-poster-light .daily-poster-quote{
+  color:#382316!important;
+  text-shadow:none!important;
+}
+.daily-poster-reference{
+  display:inline-block!important;
+  margin:0!important;
+  padding:7px 14px!important;
+  border-radius:999px!important;
+  background:rgba(255,255,255,.13)!important;
+  color:#fffaf4!important;
+  font-family:'Ranade',Georgia,serif!important;
+  font-size:clamp(12px,1.5vw,15px)!important;
+  font-weight:700!important;
+  line-height:1.35!important;
+  letter-spacing:.04em!important;
+  text-align:center!important;
+}
+.daily-poster-light .daily-poster-reference{
+  background:rgba(80,48,24,.09)!important;
+  color:#563923!important;
+}
+.daily-poster-bottom{
+  position:relative;
+  z-index:1;
+  align-self:end!important;
+  margin:0!important;
+  padding:0!important;
+}
+.daily-poster-label{
+  margin:0!important;
+  font-size:10px!important;
+  font-weight:700!important;
+  letter-spacing:2.4px!important;
+  text-shadow:0 2px 8px rgba(0,0,0,.35);
+}
+@media(max-width:700px){
+  .daily-verse-preview{
+    min-height:350px!important;
+    padding:20px 15px!important;
+    gap:14px!important;
+  }
+  .daily-poster-full{
+    padding:20px 14px!important;
+  }
+  .daily-poster-verse-area{
+    width:100%!important;
+    padding:17px 15px!important;
+    gap:12px!important;
+    border-radius:14px!important;
+  }
+  .daily-poster-quote{
+    max-width:100%!important;
+    font-size:clamp(16px,4.5vw,20px)!important;
+    line-height:1.5!important;
+  }
+  .daily-poster-reference{
+    font-size:12px!important;
+    padding:6px 11px!important;
+  }
+  .daily-poster-label{
+    font-size:9px!important;
+    letter-spacing:1.8px!important;
+  }
+}
+
+
+/* DAILY WORD — mobile poster readability and in-panel label */
+.daily-poster-verse-area > .daily-poster-label{
+  display:block!important;
+  align-self:center!important;
+  margin:4px 0 0!important;
+  padding-top:2px!important;
+  font-size:11px!important;
+  line-height:1.35!important;
+  letter-spacing:2px!important;
+  text-align:center!important;
+}
+@media(max-width:700px){
+  .daily-poster-modal-content{
+    width:100%!important;
+    max-width:460px!important;
+  }
+  .daily-poster-full .daily-poster-quote{
+    font-size:clamp(20px,5.6vw,24px)!important;
+    line-height:1.48!important;
+  }
+  .daily-poster-full .daily-poster-reference{
+    font-size:13px!important;
+  }
+  .daily-poster-verse-area > .daily-poster-label{
+    margin-top:5px!important;
+    font-size:10px!important;
+    letter-spacing:1.8px!important;
+  }
+}
+
+
+/* DAILY WORD — automatic verse fitting and artwork-aware logo contrast */
+.daily-poster-quote{
+  font-size:var(--daily-poster-fit-size,clamp(18px,2.35vw,25px))!important;
+}
+.daily-poster-full .daily-poster-quote{
+  font-size:var(--daily-poster-fit-size,clamp(20px,5.6vw,24px))!important;
+}
+.daily-poster-dense .daily-poster-verse-area{
+  gap:8px!important;
+  padding:12px!important;
+}
+.daily-poster-dense .daily-poster-reference{
+  font-size:11px!important;
+  padding:5px 9px!important;
+}
+.daily-poster-dense .daily-poster-verse-area>.daily-poster-label{
+  margin-top:2px!important;
+  font-size:9px!important;
+  letter-spacing:1.4px!important;
+}
+
+
+/* DAILY WORD — prevent a hairline seam at the top edge of the SVG poster */
+.daily-verse-preview,
+.daily-poster-full{
+  border:0!important;
+  outline:0!important;
+}
+.daily-verse-preview > .vbg-layer,
+.daily-poster-full > .vbg-layer{
+  inset:-2px!important;
+  border:0!important;
+  outline:0!important;
+}
+.daily-verse-preview > .vbg-layer > svg,
+.daily-poster-full > .vbg-layer > svg{
+  width:100%!important;
+  height:100%!important;
+  display:block!important;
+  border:0!important;
+  outline:0!important;
+}
+
+
+
+/* Match the homepage's Verse of the Day action row on the dashboard. */
+.daily-verse-social{display:flex!important;align-items:flex-start!important;justify-content:center!important;gap:clamp(22px,5vw,42px)!important;padding:14px 8px 5px!important;margin:0 auto!important;flex-wrap:nowrap!important}
+.daily-verse-action{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;min-width:44px!important;position:relative!important}
+.daily-verse-social .daily-verse-action>button{appearance:none!important;-webkit-appearance:none!important;display:flex!important;align-items:center!important;justify-content:center!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;outline:none!important;background:transparent!important;box-shadow:none!important;color:var(--ink)!important;cursor:pointer;-webkit-tap-highlight-color:transparent!important;transition:none!important}
+.daily-verse-social .daily-verse-action>button:hover,.daily-verse-social .daily-verse-action>button:active,.daily-verse-social .daily-verse-action>button:focus,.daily-verse-social .daily-verse-action>button:focus-visible{background:transparent!important;box-shadow:none!important;outline:none!important;transform:none!important}
+.daily-verse-social .daily-verse-action>button svg{display:block;width:23px!important;height:23px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.9!important}
+.daily-verse-social .daily-verse-action>button.active{color:var(--blue)!important}
+.daily-verse-social .daily-verse-action>button.active svg{fill:currentColor!important}
+.daily-verse-action-count,.daily-verse-action-label{display:block!important;min-height:15px!important;color:var(--muted)!important;font-size:11px!important;line-height:1.2!important;font-weight:600!important;text-align:center!important;font-variant-numeric:tabular-nums}
+.daily-verse-action-label{font-weight:500!important}
+:root[data-theme="dark"] .daily-verse-social .daily-verse-action>button{color:#e7c49f!important}
+:root[data-theme="dark"] .daily-verse-social .daily-verse-action>button.active{color:#e7a96c!important}
+:root[data-theme="dark"] .daily-verse-action-count,:root[data-theme="dark"] .daily-verse-action-label{color:#c7b7a5!important}
+.daily-verse-more-menu{bottom:48px!important}
+@media(max-width:700px){.daily-verse-social{gap:clamp(22px,5vw,42px)!important;padding:14px 8px 5px!important}}
+
+
+/* Verse of the Day pop-ups (Read full chapter / Compare versions): responsive reading size.
+   Shared by the homepage AND the dashboard — edit here, not in index.css or dashboard.css. */
+.daily-feature-panel {
+  width: min(780px, 100%);
+  max-height: min(90vh, 960px);
+  padding: clamp(20px, 3vw, 32px);
+}
+.daily-feature-panel h2 {
+  font-size: clamp(1.2rem, 1.05rem + .65vw, 1.65rem);
+  line-height: 1.3;
+}
+.daily-feature-subtitle[hidden] {
+  display: none !important;
+}
+.daily-feature-content {
+  font-size: 1rem;
+  line-height: 1.85;
+}
+.daily-chapter-verse {
+  margin: 0 0 1rem;
+  font-size: clamp(1.05rem, 1rem + .35vw, 1.25rem);
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+}
+.daily-chapter-verse strong {
+  margin-right: .35em;
+  font-size: .9em;
+  font-weight: 800;
+}
+.daily-compare-item {
+  padding: 18px 0;
+}
+.daily-compare-version {
+  display: inline-flex;
+  align-items: center;
+  min-height: 29px;
+  margin-bottom: 10px;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--blue-pale);
+  color: var(--blue);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+.daily-compare-item > div:last-child {
+  font-size: clamp(1rem, .97rem + .2vw, 1.12rem);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .daily-feature-modal {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .daily-feature-panel {
+    width: 100%;
+    max-height: 92dvh;
+    padding: 22px 18px max(22px, env(safe-area-inset-bottom));
+    border-radius: 20px 20px 0 0;
+  }
+  .daily-chapter-verse {
+    font-size: 1.08rem;
+    line-height: 1.9;
+  }
+}

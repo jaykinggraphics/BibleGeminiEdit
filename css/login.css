@@ -1,0 +1,468 @@
+
+
+
+/* =========================================
+   DAILY WORD THEME
+   ========================================= */
+
+:root {
+  color-scheme: light;
+  --blue: #78370f;
+  --blue-dark: #4b210b;
+  --blue-pale: #f2e6d6;
+  --bg: #faf6ee;
+  --surface: #fffdfa;
+  --ink: #26170f;
+  --muted: #74675b;
+  --line: #e8ddd0;
+  --shadow: 0 12px 32px rgba(65,35,15,.08);
+  --cream: #faf6ee;
+  --burnt: #873b13;
+  --espresso: #1a0d08;
+  --gold: #d6c59d;
+  --success: #187647;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1a0d08;
+  --surface: #28170e;
+  --ink: #fbf2e6;
+  --muted: #c6b7a5;
+  --line: #493021;
+  --blue-pale: #4a2a18;
+  --blue: #d6a66d;
+  --blue-dark: #f0d9b5;
+  --shadow: 0 10px 30px rgba(0,0,0,.24);
+}
+
+/* =========================================
+   GLOBAL STYLES
+   ========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px 'Ranade', sans-serif;
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+label,
+a,
+small,
+strong,
+em,
+li {
+  font-family: 'Ranade', sans-serif !important;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =========================================
+   BRANDING
+   ========================================= */
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  color: var(--ink);
+  font: 800 19px Georgia;
+}
+
+.brand img {
+  width: 150px;
+  height: 58px;
+  object-fit: contain;
+  display: block;
+}
+
+.brand span {
+  display: none !important;
+}
+
+/* =========================================
+   LOGIN PAGE LAYOUT
+   ========================================= */
+
+.auth-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 24px 35px;
+}
+
+/* Website logo — top left */
+
+.auth-wrap > .brand {
+  position: absolute;
+  top: 28px;
+  left: max(24px, calc((100% - 1120px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  margin: 0;
+  z-index: 2;
+}
+
+.auth-wrap > .brand img {
+  width: 150px;
+  height: 58px;
+  object-fit: contain;
+}
+
+/* Theme toggle — top right */
+
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+.theme-toggle .sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .sun {
+  display: inline;
+}
+
+:root[data-theme="dark"] .theme-toggle .moon {
+  display: none;
+}
+
+.auth-wrap > .auth-theme-toggle {
+  position: absolute;
+  top: 28px;
+  right: max(24px, calc((100% - 1120px) / 2));
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  z-index: 3;
+}
+
+/* =========================================
+   LOGIN CARD
+   ========================================= */
+
+.auth-card {
+  width: min(480px, 100%);
+  margin: 0 auto;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+}
+
+/* Form labels */
+
+.auth-card .form-label {
+  display: block;
+  margin-top: 13px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Form fields */
+
+.auth-card .field {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.auth-card .field:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+.auth-card .field::placeholder {
+  color: var(--muted);
+  opacity: .85;
+}
+
+/* Login field spacing and labels */
+.auth-card .form-label {
+  display: block;
+  margin-top: 13px;
+  margin-bottom: 9px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Forgot password link */
+.auth-recovery-links {
+  margin-top: 13px;
+  text-align: left;
+}
+
+.auth-recovery-links a {
+  color: #78370f;
+  font-weight: 800;
+  text-decoration: none;
+  transition: color .2s ease, opacity .2s ease, text-decoration-color .2s ease;
+}
+
+.auth-recovery-links a:hover {
+  color: #4b210b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-recovery-links a:active {
+  opacity: .7;
+}
+
+.auth-recovery-links a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* Dark mode: match the exact mint text colour used by the form labels */
+:root[data-theme="dark"] .auth-recovery-links a,
+:root[data-theme="dark"] .auth-recovery-links a:hover {
+  color: var(--ink);
+}
+
+/* Login button hover and touch feedback */
+#authSubmit {
+  transition: background-color .2s ease, filter .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+#authSubmit:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(65, 35, 15, .18);
+}
+
+#authSubmit:active {
+  filter: brightness(.96);
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+#authSubmit:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* Login button */
+
+.primary-btn,
+.full-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--burnt);
+  color: #fffaf2;
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 18px;
+  font-weight: 800;
+}
+
+.auth-card .full-btn {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 14px;
+}
+
+/* Registration link */
+
+.auth-switch {
+  text-align: center;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.auth-switch a {
+  color: var(--blue);
+  font-weight: 800;
+}
+
+/* =========================================
+   DARK MODE
+   ========================================= */
+
+:root[data-theme="dark"] .auth-card {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .auth-card .field {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .auth-card .field::placeholder {
+  color: var(--muted);
+}
+
+/* =========================================
+   REMOVE OLD AUTH HEADINGS AND BACK LINKS
+   ========================================= */
+
+.auth-wrap .back-link,
+.auth-card .back-link {
+  display: none !important;
+}
+
+.auth-card h1 {
+  display: none !important;
+}
+
+/* =========================================
+   TABLET AND MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 700px) {
+
+  .auth-wrap {
+    min-height: 100vh;
+    min-height: 100svh;
+    justify-content: flex-start;
+    padding: 90px 16px 30px;
+  }
+
+  .auth-wrap > .brand {
+    top: 18px;
+    left: 16px;
+    gap: 0;
+  }
+
+  .auth-wrap > .brand img {
+    width: 125px;
+    height: 46px;
+  }
+
+  .auth-wrap > .auth-theme-toggle {
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 480px;
+    margin: 10px auto 0;
+    padding: 23px 19px;
+    border-radius: 18px;
+  }
+
+  .auth-card h1 {
+    font-size: 25px;
+    line-height: 1.2;
+  }
+}
+
+/* =========================================
+   VERY SMALL MOBILE SCREENS
+   ========================================= */
+
+@media (max-width: 360px) {
+
+  .auth-wrap {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .auth-wrap > .brand {
+    left: 12px;
+  }
+
+  .auth-wrap > .brand img {
+    width: 112px;
+    height: 42px;
+  }
+
+  .auth-wrap > .auth-theme-toggle {
+    right: 12px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .auth-card {
+    padding: 19px 15px;
+  }
+}
+
+/* Dark-mode CAPTCHA code: deep brown for clear contrast on the mint box */
+:root[data-theme="dark"] #captchaDisplay {
+  color: #4b210b !important;
+}
+
+/* Password visibility icon: render one icon at a time */
+.password-toggle-icons {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+.password-toggle-icons svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}

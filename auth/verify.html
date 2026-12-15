@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#542407">
+  <title>Verify your email — Daily Word</title>
+  <link rel="icon" href="../assets/Logo%20Extension.png">
+  <script>(function(){var t='light';try{t=localStorage.getItem('dw-theme')==='dark'?'dark':'light';}catch(e){}var r=document.documentElement;r.dataset.theme=t;r.style.colorScheme=t;if(t==='dark'){r.classList.add('dw-logo-pending');document.addEventListener('DOMContentLoaded',function(){var imgs=document.querySelectorAll('[data-theme-logo]');for(var i=0;i<imgs.length;i++){var s=imgs[i].getAttribute('src')||'';if(s.indexOf('logo2.png')!==-1)imgs[i].setAttribute('src',s.replace('logo2.png','logo1.png'));}r.classList.remove('dw-logo-pending');},{once:true});setTimeout(function(){r.classList.remove('dw-logo-pending');},550);}})();</script>
+  <style>html[data-theme="dark"],html[data-theme="dark"] body{color-scheme:dark;background:var(--bg,#1a0d08);color:var(--ink,#fbf2e6)}html[data-theme="light"],html[data-theme="light"] body{color-scheme:light;background:var(--bg,#faf6ee);color:var(--ink,#26170f)}html[data-theme="dark"] .auth-card{background:var(--surface,#28170e);border-color:var(--line,#493021);color:var(--ink,#fbf2e6)}html.dw-logo-pending [data-theme-logo]{visibility:hidden}</style>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=ranade@100,300,400,500,700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=ranade@100,300,400,500,700&display=swap"></noscript>
+  <link rel="stylesheet" href="../css/login.css">
+  <link rel="stylesheet" href="../css/verify.css?v=20261212-success-popup-1">
+</head>
+<body data-page="verify">
+  <main class="auth-wrap">
+    <a class="brand" href="../index.html"><img data-theme-logo src="../assets/logo2.png" alt="Daily Word"></a>
+    <button class="theme-toggle auth-theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme"><span class="sun">☼</span><span class="moon">☾</span></button>
+    <section class="auth-card recovery-card">
+      <h2>Verify your email</h2>
+      <p class="recovery-intro">We've sent a six-digit verification code to your registered email address. Enter the code below to activate your Daily Word account.</p>
+      <div class="verify-email-block">
+        <label class="form-label">Verification email</label>
+        <p id="verifyEmailDisplay">Loading email...</p>
+      </div>
+      <form id="verifyForm">
+        <label class="form-label" for="otpCode">Verification code</label>
+        <input class="field otp-field" id="otpCode" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" minlength="6" pattern="[0-9]{6}" required placeholder="Enter 6-digit code">
+        <p id="verifyMessage" class="auth-message" role="alert" aria-live="polite" hidden></p>
+        <button class="primary-btn full-btn" id="verifySubmit" type="submit">Verify email</button>
+      </form>
+      <div class="auth-switch verify-resend">Didn't receive the code? <button type="button" class="secondary-btn" id="resendCode">Resend code</button></div>
+      <div class="auth-switch"><a href="register.html">Back to registration</a></div>
+    </section>
+  </main>
+
+  <!-- ACCOUNT VERIFICATION SUCCESS NOTIFICATION -->
+  <div id="verificationSuccessModal" class="verification-success-modal" role="presentation" hidden>
+    <section class="verification-success-card" role="status" aria-live="polite" aria-labelledby="verificationSuccessTitle">
+      <div class="verification-success-icon" aria-hidden="true">✓</div>
+      <h2 id="verificationSuccessTitle">Account verified!</h2>
+      <p>Your Daily Word account has been verified successfully. Taking you to your dashboard...</p>
+    </section>
+  </div>
+
+  <script type="module" src="../js/auth/verification.js?v=20261214-community-return-1"></script>
+</body>
+</html>

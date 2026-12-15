@@ -1,0 +1,400 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#542407">
+
+<title>Create Account — 365 Bible Reading</title>
+
+<link rel="icon" href="../assets/Logo%20Extension.png">
+<script>(function(){var t='light';try{t=localStorage.getItem('dw-theme')==='dark'?'dark':'light';}catch(e){}var r=document.documentElement;r.dataset.theme=t;r.style.colorScheme=t;if(t==='dark'){r.classList.add('dw-logo-pending');document.addEventListener('DOMContentLoaded',function(){var imgs=document.querySelectorAll('[data-theme-logo]');for(var i=0;i<imgs.length;i++){var s=imgs[i].getAttribute('src')||'';if(s.indexOf('logo2.png')!==-1)imgs[i].setAttribute('src',s.replace('logo2.png','logo1.png'));}r.classList.remove('dw-logo-pending');},{once:true});setTimeout(function(){r.classList.remove('dw-logo-pending');},550);}})();</script>
+<style>html[data-theme="dark"],html[data-theme="dark"] body{color-scheme:dark;background:var(--bg,#1a0d08);color:var(--ink,#fbf2e6)}html[data-theme="light"],html[data-theme="light"] body{color-scheme:light;background:var(--bg,#faf6ee);color:var(--ink,#26170f)}html[data-theme="dark"] .auth-card{background:var(--surface,#28170e);border-color:var(--line,#493021);color:var(--ink,#fbf2e6)}html.dw-logo-pending [data-theme-logo]{visibility:hidden}</style>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=ranade@100,300,400,500,700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=ranade@100,300,400,500,700&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css"></noscript>
+<link rel="stylesheet" href="../css/register.css?v=20261212-live-availability-2">
+</head>
+
+<body data-page="register">
+
+<main class="auth-wrap">
+
+  <!-- BRAND LOGO -->
+
+  <a class="brand" href="../index.html">
+    <img
+      data-theme-logo
+      src="../assets/logo2.png"
+      alt="365 Bible Reading"
+    >
+  </a>
+
+
+  <!-- PAGE HEADING -->
+
+  <header class="register-heading" style="text-align:center; margin:28px 0 24px;">
+
+    <h1 style="margin-bottom:8px;">
+      Welcome to 365 Daily Bible Reading
+    </h1>
+
+    <p style="margin:0;">
+      Create your profile and join us on this 365-day Bible reading journey.
+    </p>
+
+  </header>
+
+
+  <!-- THEME TOGGLE -->
+
+  <button
+    class="theme-toggle auth-theme-toggle"
+    id="themeToggle"
+    type="button"
+    aria-label="Switch colour theme"
+  >
+    <span class="sun">☼</span>
+    <span class="moon">☾</span>
+  </button>
+
+
+  <!-- REGISTRATION CARD -->
+
+  <section class="auth-card">
+
+    <h2>Create your account</h2>
+
+    <form id="authForm">
+
+      <!-- FIRST NAME -->
+
+      <label class="form-label" for="authFirstName">
+        First name
+      </label>
+
+      <input
+        class="field"
+        id="authFirstName"
+        name="first_name"
+        type="text"
+        required
+        autocomplete="given-name"
+        placeholder="Enter your first name"
+      >
+
+
+      <!-- LAST NAME -->
+
+      <label class="form-label" for="authLastName">
+        Last name
+      </label>
+
+      <input
+        class="field"
+        id="authLastName"
+        name="last_name"
+        type="text"
+        required
+        autocomplete="family-name"
+        placeholder="Enter your last name"
+      >
+
+
+      <!-- USERNAME -->
+
+      <label class="form-label" for="authUsername">
+        Username
+      </label>
+
+      <input
+        class="field"
+        id="authUsername"
+        name="username"
+        type="text"
+        required
+        minlength="3"
+        maxlength="30"
+        pattern="[A-Za-z0-9._@-]{3,30}"
+        autocomplete="username"
+        autocapitalize="off"
+        spellcheck="false"
+        placeholder="Choose a username"
+      >
+
+      <small id="usernameAvailability" class="availability-message" aria-live="polite" hidden></small>
+
+      <div
+        id="usernameSuggestions"
+        hidden
+        style="margin-top:10px;"
+      >
+
+        <p style="font-size:13px; margin:0 0 9px;">
+          Available username suggestions:
+        </p>
+
+        <div
+          id="usernameSuggestionList"
+          style="
+            display:flex;
+            flex-wrap:wrap;
+            gap:8px;
+          "
+        ></div>
+
+        <p
+          id="usernameSuggestionStatus"
+          style="font-size:12px; margin:8px 0 0;"
+          aria-live="polite"
+        ></p>
+
+      </div>
+
+
+      <!-- EMAIL -->
+
+      <label class="form-label" for="authEmail">
+        Email address
+      </label>
+
+      <input
+        class="field"
+        id="authEmail"
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        placeholder="Enter your email address"
+      >
+      <small id="emailAvailability" class="availability-message" aria-live="polite" hidden></small>
+
+
+      <!-- PHONE NUMBER -->
+      <label class="form-label" for="authPhone">Phone number</label>
+      <div class="register-phone-control">
+        <button type="button" class="register-country-trigger" id="openPhoneCountryModal" aria-label="Choose country code" aria-haspopup="dialog"><span id="selectedCountryFlag" class="register-country-flag" aria-hidden="true">🇳🇬</span><span id="selectedCountryDialCode">+234</span><span class="register-country-chevron" aria-hidden="true">▾</span></button>
+        <input class="field register-phone-number" id="authPhone" name="phone" type="tel" required autocomplete="tel-national" placeholder="Enter your phone number">
+      </div>
+      <small class="phone-help">Choose your country code, then enter your phone number.</small>
+
+      <!-- AGE -->
+
+      <label class="form-label" for="authAge">
+        Age
+      </label>
+
+      <input
+        class="field"
+        id="authAge"
+        name="age"
+        type="number"
+        required
+        min="1"
+        max="120"
+        placeholder="Enter your age"
+      >
+
+      <p style="font-size:12px; margin:6px 0 0;">
+        Your age is private and will not be displayed on your public profile.
+      </p>
+
+
+      <!-- PASSWORD -->
+
+      <label class="form-label" for="authPassword">
+        Password
+      </label>
+
+      <div style="position:relative;">
+
+        <input
+          class="field"
+          id="authPassword"
+          name="password"
+          type="password"
+          required
+          minlength="6"
+          autocomplete="new-password"
+          placeholder="Create a password"
+          style="padding-right:55px;"
+        >
+
+        <button
+          type="button"
+          id="togglePassword"
+          aria-label="Show password"
+          aria-pressed="false"
+          style="
+            position:absolute;
+            right:12px;
+            top:50%;
+            transform:translateY(-50%);
+            border:0;
+            background:transparent;
+            cursor:pointer;
+            font-size:19px;
+            padding:5px;
+          "
+        >
+          <span id="passwordEye" class="password-toggle-icons"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        </button>
+
+      </div>
+
+
+      <!-- CONFIRM PASSWORD -->
+
+      <label class="form-label" for="authConfirmPassword">
+        Confirm password
+      </label>
+
+      <div style="position:relative;">
+
+        <input
+          class="field"
+          id="authConfirmPassword"
+          name="confirm_password"
+          type="password"
+          required
+          minlength="6"
+          autocomplete="new-password"
+          placeholder="Enter your password again"
+          style="padding-right:55px;"
+        >
+
+        <button
+          type="button"
+          id="toggleConfirmPassword"
+          aria-label="Show password"
+          aria-pressed="false"
+          style="
+            position:absolute;
+            right:12px;
+            top:50%;
+            transform:translateY(-50%);
+            border:0;
+            background:transparent;
+            cursor:pointer;
+            font-size:19px;
+            padding:5px;
+          "
+        >
+          <span id="confirmPasswordEye" class="password-toggle-icons"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        </button>
+
+      </div>
+
+
+      <!-- PROFILE PICTURE -->
+      <label class="form-label">Profile picture (optional)</label>
+      <div class="register-avatar-card">
+        <button class="register-avatar" id="registerAvatar" type="button" aria-label="Add or change profile picture" aria-haspopup="dialog">
+          <svg id="registerAvatarPlaceholder" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+          <img id="registerAvatarImage" alt="Profile picture preview" hidden>
+        </button>
+        <div class="register-avatar-hint">
+          <strong>Tap the circle to add a photo</strong>
+          <small>JPG, PNG or WEBP · Maximum 2 MB</small>
+        </div>
+        <input id="authProfilePicture" name="profile_picture" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+      </div>
+
+      <!-- REGISTRATION MESSAGE -->
+
+      <p
+        id="authMessage"
+        class="auth-message"
+        role="alert"
+        aria-live="polite"
+        hidden
+      ></p>
+
+
+      <!-- CREATE ACCOUNT BUTTON -->
+
+      <button
+        class="primary-btn full-btn"
+        id="authSubmit"
+        type="submit"
+      >
+        Create account
+      </button>
+
+    </form>
+
+
+    <!-- LOGIN LINK -->
+
+    <div class="auth-switch">
+      Already have an account?
+      <a href="login.html">Log in</a>
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- REGISTRATION PROFILE PHOTO MODAL -->
+<div class="photo-modal" id="registerPhotoModal" hidden>
+  <button class="photo-modal-backdrop" type="button" data-register-photo-close aria-label="Close profile picture options"></button>
+  <section class="photo-dialog" role="dialog" aria-modal="true" aria-labelledby="registerPhotoModalTitle">
+    <button class="photo-modal-close" type="button" data-register-photo-close aria-label="Close">&times;</button>
+    <h2 id="registerPhotoModalTitle">Profile picture</h2>
+    <div class="register-photo-choice" id="registerPhotoChoice">
+      <p>What would you like to do with your profile picture?</p>
+      <button class="register-photo-action" id="registerUploadPhoto" type="button">Upload image</button>
+      <button class="register-photo-action" id="registerRemovePhoto" type="button">Remove image</button>
+      <button class="register-photo-action" id="registerViewPhoto" type="button">View image</button>
+    </div>
+    <div class="register-photo-viewer" id="registerPhotoViewer" hidden>
+      <img id="registerPhotoViewerImage" alt="Profile picture">
+      <button class="register-photo-action" id="registerBackFromPhotoView" type="button">Back</button>
+    </div>
+    <div class="photo-editor-view" id="registerPhotoEditor" hidden>
+      <p class="photo-editor-help">Move the image inside the circle to position it. Use the slider to resize it, then select OK.</p>
+      <div class="photo-crop-window" id="registerPhotoCropWindow"><img id="registerPhotoEditorImage" alt="Adjust your profile picture"></div>
+      <label class="photo-zoom-label" for="registerPhotoZoom">Resize image</label>
+      <input id="registerPhotoZoom" class="photo-zoom" type="range" min="1" max="3" step="0.01" value="1">
+      <div class="photo-editor-actions">
+        <button class="secondary-btn" id="registerResetPhotoCrop" type="button">Reset</button>
+        <button class="secondary-btn" id="registerCancelPhotoCrop" type="button">Cancel</button>
+        <button class="primary-btn" id="registerApplyPhotoCrop" type="button">OK</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- COUNTRY SELECTOR MODAL -->
+<div class="phone-country-modal" id="phoneCountryModal" hidden>
+  <button type="button" class="phone-country-backdrop" data-close-phone-modal aria-label="Close country selector"></button>
+  <section class="phone-country-dialog" role="dialog" aria-modal="true" aria-labelledby="phoneCountryTitle">
+    <header class="phone-country-header"><div><h2 id="phoneCountryTitle">Select your country</h2><p>Search by country name or dialling code.</p></div><button type="button" class="phone-country-close" id="closePhoneCountryModal" aria-label="Close country selector">×</button></header>
+    <div class="phone-country-search-wrap"><input type="search" id="phoneCountrySearch" class="phone-country-search" placeholder="Search country or code..." autocomplete="off"></div>
+    <div class="phone-country-list" id="phoneCountryList" role="listbox" aria-label="Countries"></div>
+  </section>
+</div>
+
+
+<!-- REGISTRATION SUCCESS MODAL -->
+<div class="recovery-modal" id="registrationSuccessModal" hidden>
+  <div class="recovery-modal-backdrop"></div>
+  <section class="recovery-modal-card" role="dialog" aria-modal="true" aria-labelledby="registrationSuccessTitle">
+    <div class="recovery-modal-mark" aria-hidden="true">✓</div>
+    <h2 id="registrationSuccessTitle">Congratulations!</h2>
+    <p>Your account has been registered successfully. Please verify your email address to activate your account.</p>
+    <button class="primary-btn full-btn" id="goToEmailVerification" type="button">Verify email</button>
+  </section>
+</div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
+<script type="module" src="../js/auth/register.js?v=20261214-community-return-1"></script>
+
+</body>
+</html>

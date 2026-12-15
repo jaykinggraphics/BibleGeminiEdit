@@ -1,0 +1,272 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#542407">
+
+<title>Log in — 365 Bible Reading</title>
+
+<link rel="icon" href="../assets/Logo%20Extension.png">
+<script>(function(){var t='light';try{t=localStorage.getItem('dw-theme')==='dark'?'dark':'light';}catch(e){}var r=document.documentElement;r.dataset.theme=t;r.style.colorScheme=t;if(t==='dark'){r.classList.add('dw-logo-pending');document.addEventListener('DOMContentLoaded',function(){var imgs=document.querySelectorAll('[data-theme-logo]');for(var i=0;i<imgs.length;i++){var s=imgs[i].getAttribute('src')||'';if(s.indexOf('logo2.png')!==-1)imgs[i].setAttribute('src',s.replace('logo2.png','logo1.png'));}r.classList.remove('dw-logo-pending');},{once:true});setTimeout(function(){r.classList.remove('dw-logo-pending');},550);}})();</script>
+<style>html[data-theme="dark"],html[data-theme="dark"] body{color-scheme:dark;background:var(--bg,#1a0d08);color:var(--ink,#fbf2e6)}html[data-theme="light"],html[data-theme="light"] body{color-scheme:light;background:var(--bg,#faf6ee);color:var(--ink,#26170f)}html[data-theme="dark"] .auth-card{background:var(--surface,#28170e);border-color:var(--line,#493021);color:var(--ink,#fbf2e6)}html.dw-logo-pending [data-theme-logo]{visibility:hidden}</style>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=ranade@100,300,400,500,700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=ranade@100,300,400,500,700&display=swap"></noscript>
+<link rel="stylesheet" href="../css/login.css">
+</head>
+
+<body data-page="login">
+
+<main class="auth-wrap">
+
+  <!-- BRAND LOGO -->
+
+  <a class="brand" href="../index.html">
+    <img
+      data-theme-logo
+      src="../assets/logo2.png"
+      alt="365 Bible Reading"
+    >
+  </a>
+
+
+  <!-- PAGE HEADING OUTSIDE THE LOGIN CARD -->
+
+  <header class="login-heading" style="text-align:center; margin:28px 0 24px;">
+
+    <h1 style="margin-bottom:8px;">
+      Welcome Back
+    </h1>
+
+    <p style="margin:0;">
+      Continue your 365 Bible Study Journey.
+    </p>
+
+  </header>
+
+
+  <!-- THEME TOGGLE -->
+
+  <button
+    class="theme-toggle auth-theme-toggle"
+    id="themeToggle"
+    type="button"
+    aria-label="Switch colour theme"
+  >
+    <span class="sun">☼</span>
+    <span class="moon">☾</span>
+  </button>
+
+
+  <!-- LOGIN CARD -->
+
+  <section class="auth-card">
+
+    <h2>Log in to your account</h2>
+
+    <form id="authForm">
+
+      <!-- USERNAME OR EMAIL -->
+
+      <label class="form-label" for="authIdentifier">
+        Username or email address
+      </label>
+
+      <input
+        class="field"
+        id="authIdentifier"
+        name="identifier"
+        type="text"
+        required
+        autocomplete="username"
+        placeholder="Enter your username or email"
+      >
+
+
+      <!-- PASSWORD -->
+
+      <label class="form-label" for="authPassword">
+        Password
+      </label>
+
+      <div style="position:relative;">
+
+        <input
+          class="field"
+          id="authPassword"
+          name="password"
+          type="password"
+          required
+          minlength="6"
+          autocomplete="current-password"
+          placeholder="Enter your password"
+          style="padding-right:55px;"
+        >
+
+        <button
+          type="button"
+          id="togglePassword"
+          aria-label="Show password"
+          aria-pressed="false"
+          style="
+            position:absolute;
+            right:12px;
+            top:50%;
+            transform:translateY(-50%);
+            border:0;
+            background:transparent;
+            cursor:pointer;
+            font-size:19px;
+            padding:5px;
+          "
+        >
+          <span id="passwordEye" class="password-toggle-icons"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        </button>
+
+      </div>
+
+
+      <div class="auth-recovery-links"><a href="reset-password.html">Forgot password?</a></div>
+
+      <!-- CAPTCHA -->
+
+      <div style="margin-top:20px;">
+
+        <label class="form-label" for="captchaInput">
+          Security verification
+        </label>
+
+        <p style="font-size:13px; margin:0 0 10px;">
+          Enter the characters displayed below.
+        </p>
+
+        <div style="
+          display:flex;
+          align-items:center;
+          gap:10px;
+          margin-bottom:12px;
+        ">
+
+          <div
+            id="captchaDisplay"
+            aria-label="CAPTCHA code"
+            style="
+              flex:1;
+              min-height:48px;
+              display:flex;
+              align-items:center;
+              justify-content:center;
+              border:1px dashed var(--blue, #71340f);
+              border-radius:10px;
+              background:var(--pale, #f0e4d4);
+              color:var(--blue, #71340f);
+              font-size:23px;
+              font-weight:800;
+              letter-spacing:7px;
+              user-select:none;
+              font-family:monospace;
+            "
+          ></div>
+
+          <button
+            type="button"
+            id="refreshCaptcha"
+            aria-label="Refresh CAPTCHA"
+            title="Get another code"
+            style="
+              width:45px;
+              height:45px;
+              border:1px solid var(--blue, #71340f);
+              border-radius:10px;
+              background:transparent;
+              cursor:pointer;
+              font-size:21px;
+            "
+          >
+            ↻
+          </button>
+
+        </div>
+
+        <input
+          class="field"
+          id="captchaInput"
+          name="captcha"
+          type="text"
+          required
+          maxlength="6"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Type the security code"
+        >
+
+      </div>
+
+
+      <!-- LOGIN MESSAGE -->
+
+      <p
+        id="authMessage"
+        class="auth-message"
+        role="alert"
+        aria-live="polite"
+        hidden
+      ></p>
+
+
+      <!-- LOGIN BUTTON -->
+
+      <button
+        class="primary-btn full-btn"
+        id="authSubmit"
+        type="submit"
+      >
+        Log in
+      </button>
+
+    </form>
+
+
+    <!-- REGISTRATION LINK -->
+
+    <div class="auth-switch">
+      New to the study?
+      <a href="register.html">Create an account</a>
+    </div>
+
+  </section>
+
+</main>
+
+
+
+
+<!-- LOGIN SUCCESS NOTIFICATION -->
+<div id="loginSuccessModal" hidden style="display:none; position:fixed; inset:0; z-index:9999; align-items:center; justify-content:center; padding:20px; background:rgba(20,12,7,.55);">
+  <section role="status" aria-live="polite" style="width:min(400px,100%); padding:30px 24px; border-radius:20px; text-align:center; background:var(--surface,#fffdfa); color:var(--ink,#26170f); border:1px solid var(--line,#e8ddd0); box-shadow:0 18px 55px rgba(0,0,0,.2);">
+    <div aria-hidden="true" style="width:58px; height:58px; margin:0 auto 16px; display:grid; place-items:center; border-radius:50%; background:#e5f5eb; color:#187647; font-size:34px; font-weight:800;">✓</div>
+    <h2 style="margin:0 0 9px; font-size:21px;">Login successful!</h2>
+    <p style="margin:0; color:var(--muted,#74675b);">Welcome back. Taking you to your dashboard...</p>
+  </section>
+</div>
+
+<!-- LOGIN ERROR NOTIFICATION -->
+<div class="login-error-modal" id="loginErrorModal" hidden style="display:none; position:fixed; inset:0; z-index:9998; align-items:center; justify-content:center; padding:20px;">
+  <div class="login-error-backdrop" data-close-login-error style="position:absolute; inset:0; background:rgba(20,12,7,.58);"></div>
+  <section class="login-error-card" role="alertdialog" aria-modal="true" aria-labelledby="loginErrorTitle" aria-describedby="loginErrorText" style="position:relative; width:min(400px,100%); padding:30px 24px; border-radius:20px; text-align:center; background:var(--surface,#fffdfa); color:var(--ink,#26170f); border:1px solid var(--line,#e8ddd0); box-shadow:0 18px 55px rgba(0,0,0,.22);">
+    <button class="login-error-icon" id="loginErrorClose" type="button" aria-label="Close notification" style="position:absolute; top:10px; right:13px; width:34px; height:34px; border:0; border-radius:50%; background:transparent; color:var(--muted,#74675b); font-size:25px; cursor:pointer;">×</button>
+    <div aria-hidden="true" style="width:58px; height:58px; margin:0 auto 16px; display:grid; place-items:center; border-radius:50%; background:#fde9e7; color:#b42318; font-size:34px; font-weight:800;">×</div>
+    <h2 id="loginErrorTitle" style="margin:0 0 9px; font-size:21px;">Login unsuccessful</h2>
+    <p id="loginErrorText" style="margin:0 0 20px; color:var(--muted,#74675b); line-height:1.55;">The email address/username or password is incorrect. Please check your login details and try again.</p>
+    <button class="primary-btn full-btn" id="loginErrorOk" type="button" style="width:100%; min-height:46px;">Try again</button>
+  </section>
+</div>
+
+<script type="module" src="../js/auth/login.js?v=20261214-community-return-2"></script>
+
+</body>
+</html>

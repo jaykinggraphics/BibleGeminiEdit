@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#542407">
+  <title>My Profile — Daily Word</title>
+  <link rel="icon" href="../assets/Logo%20Extension.png">
+  <script>(function(){var t='light';try{t=localStorage.getItem('dw-theme')==='dark'?'dark':'light';}catch(e){}var r=document.documentElement;r.dataset.theme=t;r.style.colorScheme=t;r.classList.add('dw-hydrating');if(t==='dark'){r.classList.add('dw-logo-pending');document.addEventListener('DOMContentLoaded',function(){var imgs=document.querySelectorAll('[data-theme-logo]');for(var i=0;i<imgs.length;i++){var s=imgs[i].getAttribute('src')||'';if(s.indexOf('logo2.png')!==-1)imgs[i].setAttribute('src',s.replace('logo2.png','logo1.png'));}r.classList.remove('dw-logo-pending');},{once:true});}setTimeout(function(){r.classList.remove('dw-hydrating','dw-logo-pending');},550);})();</script>
+  <style>html[data-theme="dark"],html[data-theme="dark"] body{color-scheme:dark;background:var(--bg,#1b100b);color:var(--ink,#fff5e8)}html[data-theme="light"],html[data-theme="light"] body{color-scheme:light;background:var(--bg,#faf6ee);color:var(--ink,#26170f)}html[data-theme="dark"] .sidebar,html[data-theme="dark"] .topbar,html[data-theme="dark"] .bottom-nav,html[data-theme="dark"] .card,html[data-theme="dark"] .stat{background:var(--surface,#2b1b12);color:var(--ink,#fff5e8);border-color:var(--line,#4a3425)}html.dw-hydrating .content,html.dw-hydrating .attendance-scroll-content{opacity:0}html.dw-logo-pending [data-theme-logo]{visibility:hidden}</style>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://rziqsnbvitjjhxqofvrb.supabase.co" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=ranade@300,400,500,700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=ranade@300,400,500,700&display=swap"></noscript>
+  <link rel="stylesheet" href="../css/dashboard.css?v=20261212-profile-repair">
+  <link rel="stylesheet" href="../css/profile.css?v=20261212-account-security">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css"></noscript>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" data-supabase-library="true" onload="this.dataset.supabaseState='loaded'" onerror="this.dataset.supabaseState='error'"></script>
+</head>
+<body data-page="profile">
+  <div class="app-layout">
+    <main class="main">
+      <header class="topbar">
+        <a class="top-brand-mobile" href="../index.html"><img data-theme-logo src="../assets/logo2.png" alt="Daily Word"></a>
+        <div class="top-title">My Profile</div>
+        <div class="top-actions">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme"><span class="sun">☼</span><span class="moon">☾</span></button>
+          <a class="top-avatar" href="profile.html" aria-label="Open profile" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+          <button class="secondary-btn top-logout" id="topLogoutButton" type="button">Log out</button>
+        </div>
+      </header>
+      <section class="content">
+        <div class="profile-page">
+          <div class="page-heading profile-intro">
+            <div><div class="eyebrow">YOUR ACCOUNT</div><h1>My Profile</h1><p>Manage your personal details and profile picture.</p></div>
+          </div>
+          <form class="card profile-card" id="profileForm">
+            <div class="profile-avatar-row">
+              <button class="profile-avatar" id="profileAvatar" type="button" aria-label="Choose or change profile picture" aria-controls="profilePicture">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+              </button>
+              <div class="profile-avatar-actions">
+                <label class="profile-change-photo" for="profilePicture">Change photo</label>
+                <input id="profilePicture" type="file" accept="image/*" hidden>
+                <p>JPG, PNG or WEBP. Maximum size: 2 MB.</p>
+              </div>
+            </div>
+            <div class="profile-fields">
+              <div class="profile-field"><label for="profileFirstName">First name</label><input id="profileFirstName" name="first_name" autocomplete="given-name" required></div>
+              <div class="profile-field"><label for="profileLastName">Last name</label><input id="profileLastName" name="last_name" autocomplete="family-name" required></div>
+              <div class="profile-field"><label for="profileUsername">Username</label><input id="profileUsername" name="username" autocomplete="username" minlength="3" maxlength="30" readonly disabled aria-disabled="true" required><small class="profile-field-hint">(Contact your admin if you want to change your username)</small></div>
+              <div class="profile-field"><label for="profileEmail">Email address</label><input id="profileEmail" type="email" readonly disabled aria-disabled="true"></div>
+            </div>
+            <div class="profile-form-actions">
+              <button class="primary-btn" id="saveProfileButton" type="submit">Save changes</button>
+              <span class="profile-message" id="profileMessage" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+          <section class="card profile-card">
+            <div class="section-heading"><h2>Account security</h2></div>
+            <div class="profile-security-section"><label for="settingsPhone">Phone number</label><input id="settingsPhone" type="tel" autocomplete="tel" placeholder="Enter your phone number"><button class="primary-btn" id="savePhoneButton" type="button">Update phone number</button><p class="profile-account-note">Your phone number is private and is used for account recovery.</p></div>
+            <div class="profile-security-section"><h3>Change password</h3><label for="currentPassword">Current password</label><input id="currentPassword" type="password" autocomplete="current-password" placeholder="Enter your current password"><label for="settingsNewPassword">New password</label><input id="settingsNewPassword" type="password" minlength="6" autocomplete="new-password" placeholder="At least 6 characters"><label for="confirmSettingsPassword">Confirm new password</label><input id="confirmSettingsPassword" type="password" minlength="6" autocomplete="new-password" placeholder="Enter the new password again"><button class="primary-btn" id="changePasswordButton" type="button">Change password</button></div>
+            <p class="profile-message" id="securityMessage" role="status" aria-live="polite"></p>
+          </section>
+          <section class="card profile-card">
+            <div class="section-heading"><h2>Account information</h2></div>
+            <p class="profile-account-note">Your email address is linked to your sign-in and cannot be changed here. Your profile details and photo are shown with your reflections in the Daily Word community.</p>
+          </section>
+        </div>
+      </section>
+    </main>
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <a class="bottom-nav-link" href="dashboard.html"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg><span>Home</span></a>
+      <a class="bottom-nav-link" href="study.html"><svg viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 5V18a2 2 0 0 0 2 2h2a5 5 0 0 1 5 1 5 5 0 0 1 5-1h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2a5 5 0 0 0-5 5 5 5 0 0 0-5-5H5a2 2 0 0 0-2 2Z"/></svg><span>Study</span></a>
+      <button class="bottom-plus" id="quickActionsToggle" type="button" aria-label="Open quick actions" aria-expanded="false" aria-controls="quickActionsMenu"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <a class="bottom-nav-link" href="notes.html"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="13" height="18" rx="2"/><path d="M9 8h7m-7 4h7m-7 4h7"/><path d="M4 6v12"/></svg><span>Notes</span></a>
+      <a class="bottom-nav-link" href="community.html"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Community</span></a>
+    </nav>
+    <div class="quick-actions-backdrop" id="quickActionsBackdrop" hidden></div>
+    <section class="quick-actions-menu" id="quickActionsMenu" aria-label="Quick actions" aria-hidden="true">
+      <div class="quick-actions-heading"><div><h3>Quick actions</h3></div><button type="button" id="quickActionsClose" aria-label="Close quick actions">&times;</button></div>
+      <a href="attendance.html" class="quick-action-item"><span class="quick-action-icon">✓</span><span><b>Attendance</b><small>Mark today's attendance</small></span></a>
+      <a href="quiz.html" class="quick-action-item"><span class="quick-action-icon">▤</span><span><b>Daily quiz</b><small>Test your understanding</small></span></a>
+      <a href="day.html" class="quick-action-item"><span class="quick-action-icon">▣</span><span><b>Today's study</b><small>Continue your daily reading</small></span></a>
+    </section>
+  </div>
+    <div class="photo-modal" id="photoModal" hidden>
+      <div class="photo-modal-backdrop" data-photo-close></div>
+      <section class="photo-dialog" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+        <button class="photo-modal-close" type="button" data-photo-close aria-label="Close">&times;</button>
+        <h2 id="photoModalTitle">Profile picture</h2>
+        <div class="photo-choice-view" id="photoChoiceView">
+          <p>What would you like to do?</p>
+          <div class="photo-choice-actions">
+            <button class="secondary-btn" id="previewCurrentPhoto" type="button">Preview profile picture</button>
+            <button class="primary-btn" id="chooseNewPhoto" type="button">Change profile picture</button>
+          </div>
+        </div>
+        <div class="photo-preview-view" id="photoPreviewView" hidden>
+          <img id="currentPhotoPreview" alt="Current profile picture preview">
+          <button class="secondary-btn" id="previewBackButton" type="button">Back</button>
+        </div>
+        <div class="photo-editor-view" id="photoEditorView" hidden>
+          <p class="photo-editor-help">Move the picture inside the circle to position it. Use the slider to resize, then apply your crop.</p>
+          <div class="photo-crop-window" id="photoCropWindow"><img id="photoEditorImage" alt="Adjust your profile picture"></div>
+          <label class="photo-zoom-label" for="photoZoom">Resize image</label>
+          <input id="photoZoom" class="photo-zoom" type="range" min="1" max="3" step="0.01" value="1.15">
+          <div class="photo-editor-actions">
+            <button class="secondary-btn" id="resetPhotoCrop" type="button">Reset</button>
+            <button class="secondary-btn" id="cancelPhotoCrop" type="button">Cancel</button>
+            <button class="primary-btn" id="applyPhotoCrop" type="button">Use this photo</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  <div class="profile-notice" id="profileNotice" hidden>
+    <div class="profile-notice-backdrop" data-profile-notice-close></div>
+    <section class="profile-notice-card" role="alertdialog" aria-modal="true" aria-labelledby="profileNoticeText">
+      <div class="profile-notice-mark" aria-hidden="true">!</div>
+      <p id="profileNoticeText"></p>
+      <button id="profileNoticeClose" type="button">OK</button>
+    </section>
+  </div>
+  <script defer src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
+  <script type="module" src="../js/member-pages/profile.js?v=20261212-mobile-touch-crop-fix2"></script>
+</body>
+</html>

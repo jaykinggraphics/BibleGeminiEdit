@@ -1,0 +1,401 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#542407">
+  <title>Dashboard — Daily Word</title>
+  <link rel="icon" href="../assets/Logo%20Extension.png">
+  <script>(function(){var t='light';try{t=localStorage.getItem('dw-theme')==='dark'?'dark':'light';}catch(e){}var r=document.documentElement;r.dataset.theme=t;r.style.colorScheme=t;r.classList.add('dw-hydrating');if(t==='dark'){r.classList.add('dw-logo-pending');document.addEventListener('DOMContentLoaded',function(){var imgs=document.querySelectorAll('[data-theme-logo]');for(var i=0;i<imgs.length;i++){var s=imgs[i].getAttribute('src')||'';if(s.indexOf('logo2.png')!==-1)imgs[i].setAttribute('src',s.replace('logo2.png','logo1.png'));}r.classList.remove('dw-logo-pending');},{once:true});}setTimeout(function(){r.classList.remove('dw-hydrating','dw-logo-pending');},550);})();</script>
+  <style>html[data-theme="dark"],html[data-theme="dark"] body{color-scheme:dark;background:var(--bg,#1b100b);color:var(--ink,#fff5e8)}html[data-theme="light"],html[data-theme="light"] body{color-scheme:light;background:var(--bg,#faf6ee);color:var(--ink,#26170f)}html[data-theme="dark"] .sidebar,html[data-theme="dark"] .topbar,html[data-theme="dark"] .bottom-nav,html[data-theme="dark"] .card,html[data-theme="dark"] .stat{background:var(--surface,#2b1b12);color:var(--ink,#fff5e8);border-color:var(--line,#4a3425)}html.dw-hydrating .content,html.dw-hydrating .attendance-scroll-content{opacity:0}html.dw-logo-pending [data-theme-logo]{visibility:hidden}</style>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://rziqsnbvitjjhxqofvrb.supabase.co" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=ranade@300,400,500,700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=ranade@300,400,500,700&display=swap"></noscript>
+  <link rel="stylesheet" href="../css/dashboard.css?v=20261212-scroll-reveal-1">
+  <link rel="stylesheet" href="../css/daily-verse-poster.css?v=20261210-one-card-2">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" data-supabase-library="true" onload="this.dataset.supabaseState='loaded'" onerror="this.dataset.supabaseState='error'"></script>
+</head>
+
+<body data-page="dashboard">
+
+<div class="app-layout">
+
+  <!-- DESKTOP SIDEBAR -->
+  <aside class="sidebar">
+    <a class="brand" href="../index.html">
+      <img data-theme-logo src="../assets/logo2.png" alt="365 Bible Reading">
+    </a>
+
+    <div class="nav-caption">YOUR SPACE</div>
+
+    <nav class="sidebar-links">
+      <a class="nav-link active" href="dashboard.html">
+        <svg viewBox="0 0 24 24">
+          <path d="m3 10 9-7 9 7"/>
+          <path d="M5 9v12h14V9"/>
+          <path d="M9 21v-7h6v7"/>
+        </svg>
+        <span>Home</span>
+      </a>
+
+      <a class="nav-link" href="study.html">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 7v14"/>
+          <path d="M3 5V18a2 2 0 0 0 2 2h2a5 5 0 0 1 5 1 5 5 0 0 1 5-1h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2a5 5 0 0 0-5 5 5 5 0 0 0-5-5H5a2 2 0 0 0-2 2Z"/>
+        </svg>
+        <span>Study</span>
+      </a>
+
+      <a class="nav-link" href="notes.html">
+        <svg viewBox="0 0 24 24">
+          <rect x="6" y="3" width="13" height="18" rx="2"/>
+          <path d="M9 8h7m-7 4h7m-7 4h7"/>
+          <path d="M4 6v12"/>
+        </svg>
+        <span>Notes</span>
+      </a>
+
+      <a class="nav-link" href="community.html">
+        <svg viewBox="0 0 24 24">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/>
+          <circle cx="9.5" cy="7" r="4"/>
+          <path d="M20 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span>Community</span>
+      </a>
+    </nav>
+
+    <a class="profile-shortcut" href="profile.html">
+      <span class="avatar-placeholder">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 21a8 8 0 0 1 16 0"/>
+        </svg>
+      </span>
+      <span>
+        <b>My profile</b>
+        <small>Account settings</small>
+      </span>
+    </a>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <header class="topbar">
+      <a class="top-brand-mobile" href="../index.html">
+        <img data-theme-logo src="../assets/logo2.png" alt="365 Bible Reading">
+      </a>
+
+      <div class="top-title">Home</div>
+
+      <div class="top-actions">
+        <button class="theme-toggle" id="themeToggle" type="button"
+          aria-label="Switch colour theme">
+          <span class="sun">☼</span>
+          <span class="moon">☾</span>
+        </button>
+
+        <a class="top-avatar" href="profile.html" aria-label="Open profile">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21a8 8 0 0 1 16 0"/>
+          </svg>
+        </a>
+
+        <button class="secondary-btn top-logout" id="topLogoutButton" type="button">
+          Log out
+        </button>
+      </div>
+    </header>
+
+    <section class="content">
+
+      <!-- WELCOME -->
+      <div class="welcome">
+        <div>
+          <div class="eyebrow">YOUR 2027 BIBLE STUDY JOURNEY</div>
+          <h1 id="dashboardWelcomeName">Welcome back</h1>
+          <p>Make a little room for God's Word today.</p>
+        </div>
+        <span class="date-pill">365 days in the Word</span>
+      </div>
+
+      <!-- STATISTICS -->
+      <div class="stats">
+
+        <article class="card stat">
+          <span class="stat-symbol">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 7v14"/>
+              <path d="M3 5V18a2 2 0 0 0 2 2h2a5 5 0 0 1 5 1 5 5 0 0 1 5-1h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2a5 5 0 0 0-5 5 5 5 0 0 0-5-5H5a2 2 0 0 0-2 2Z"/>
+            </svg>
+          </span>
+          <div>
+            <small>Studies completed</small>
+            <strong id="dashboardCompleted">0 <em>/ 365</em></strong>
+          </div>
+        </article>
+
+        <article class="card stat">
+          <span class="stat-symbol">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 4h11a2 2 0 0 1 2 2v15H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1"/>
+              <path d="M8 2h6v5H8z"/>
+              <path d="m7 13 2 2 4-4"/>
+            </svg>
+          </span>
+          <div>
+            <small>Attendance streak</small>
+            <strong id="dashboardStreak">0 days</strong>
+          </div>
+        </article>
+
+        <article class="card stat">
+          <span class="stat-symbol">
+            <svg viewBox="0 0 24 24">
+              <rect x="6" y="3" width="13" height="18" rx="2"/>
+              <path d="M9 8h7m-7 4h7m-7 4h7"/>
+              <path d="M4 6v12"/>
+            </svg>
+          </span>
+          <div>
+            <small>My reflections</small>
+            <strong id="dashboardNotes">0</strong>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- DASHBOARD GRID -->
+      <div class="home-grid">
+
+        <div class="main-stack">
+
+          <section class="hero">
+            <div class="hero-image"></div>
+            <div class="hero-content">
+              <span class="hero-kicker">YOUR DAILY ENCOUNTER</span>
+              <h2>Grow deeper<br>in the Word.</h2>
+              <p>Today's reading is waiting for you. Take a moment, be still, and let Scripture speak.</p>
+              <a class="white-btn" href="study.html">Explore Bible study</a>
+            </div>
+          </section>
+
+          <!-- READING JOURNEY -->
+          <section class="card progress-card">
+            <div class="section-heading">
+              <h2>Your reading journey</h2>
+              <span class="soft-tag">2027 plan</span>
+            </div>
+
+            <p>Your progress will appear here as you complete daily studies.</p>
+
+            <div class="progress-meta">
+              <span>Overall progress</span>
+              <b id="dashboardPercent">0%</b>
+            </div>
+
+            <div class="progress">
+              <i id="dashboardProgress" style="width:0%"></i>
+            </div>
+
+            <div class="muted-row">
+              <span id="dashboardProgressText">0 of 365 daily studies completed</span>
+              <a class="attendance-link-button" href="attendance.html">
+                View attendance
+              </a>
+            </div>
+          </section>
+
+          <!-- BIBLE VERSE OF THE DAY -->
+          <section class="card verse-card" id="dashboardVerseCard">
+            <div class="section-heading">
+              <h2>Bible Verse of the Day</h2>
+            </div>
+            <div class="daily-verse-loading">Loading today's Scripture...</div>
+          </section>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="side-stack">
+
+          <!-- WEEKLY CONSISTENCY -->
+          <section class="card consistency">
+            <div class="consistency-head">
+              <div class="consistency-title">
+                <h2>Reading consistency</h2>
+                <p>Keep showing up in the Word.</p>
+              </div>
+              <div class="consistency-streak" aria-label="Current attendance streak">
+                <span class="consistency-flame" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12.8 2.5c.5 3.1-1.1 4.6-2.5 6.2-1.2 1.3-2.4 2.6-2.4 5a5.1 5.1 0 0 0 10.2 0c0-2.2-1-4.1-2.5-5.8.1 2-1 3.1-2 3.7.2-3.6-.1-6.4-.8-9.1Z"/></svg></span>
+                <div>
+                  <strong id="dashboardStreakLarge">0</strong>
+                  <small>day streak</small>
+                </div>
+              </div>
+            </div>
+            <div class="week" id="dashboardWeek" aria-label="This week's reading attendance"></div>
+            <div class="consistency-footer">
+              <p id="dashboardWeekMessage">0 of 7 reading days completed</p>
+              <span>Keep going!</span>
+            </div>
+          </section>
+
+          <!-- COMMUNITY REFLECTIONS -->
+          <section class="card community-card">
+            <div class="section-heading">
+              <h2>COMMUNITY REFLECTIONS</h2>
+              <a href="community.html">Explore community</a>
+            </div>
+
+            <div class="community-reflections-list" id="dashboardCommunityReflections">
+              <div class="empty-inline">
+                Loading community reflections...
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- SHARED BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" aria-label="Main navigation">
+
+    <a class="bottom-nav-link active" href="dashboard.html" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m3 10 9-7 9 7"/>
+        <path d="M5 9v12h14V9"/>
+        <path d="M9 21v-7h6v7"/>
+      </svg>
+      <span>Home</span>
+    </a>
+
+    <a class="bottom-nav-link" href="study.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 7v14"/>
+        <path d="M3 5V18a2 2 0 0 0 2 2h2a5 5 0 0 1 5 1 5 5 0 0 1 5-1h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2a5 5 0 0 0-5 5 5 5 0 0 0-5-5H5a2 2 0 0 0-2 2Z"/>
+      </svg>
+      <span>Study</span>
+    </a>
+
+    <button class="bottom-plus" id="quickActionsToggle"
+      type="button" aria-label="Open quick actions"
+      aria-expanded="false" aria-controls="quickActionsMenu">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 5v14M5 12h14"/>
+      </svg>
+    </button>
+
+    <a class="bottom-nav-link" href="notes.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="6" y="3" width="13" height="18" rx="2"/>
+        <path d="M9 8h7m-7 4h7m-7 4h7"/>
+        <path d="M4 6v12"/>
+      </svg>
+      <span>Notes</span>
+    </a>
+
+    <a class="bottom-nav-link" href="community.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/>
+        <circle cx="9.5" cy="7" r="4"/>
+        <path d="M20 21v-2a4 4 0 0 0-3-3.87"/>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </svg>
+      <span>Community</span>
+    </a>
+
+  </nav>
+
+  <!-- QUICK ACTIONS BACKDROP -->
+  <div class="quick-actions-backdrop" id="quickActionsBackdrop" hidden></div>
+
+  <!-- QUICK ACTIONS MENU -->
+  <section class="quick-actions-menu" id="quickActionsMenu"
+    aria-label="Quick actions" aria-hidden="true">
+
+    <div class="quick-actions-heading">
+      <div>
+        <h3>Quick actions</h3>
+      </div>
+
+      <button type="button" id="quickActionsClose"
+        aria-label="Close quick actions">
+        &times;
+      </button>
+    </div>
+
+    <a href="attendance.html" class="quick-action-item">
+      <span class="quick-action-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M8 4h11a2 2 0 0 1 2 2v15H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1"/>
+          <path d="M8 2h6v5H8z"/>
+          <path d="m7 13 2 2 4-4"/>
+        </svg>
+      </span>
+      <span>
+        <b>Attendance</b>
+        <small>Mark today's attendance</small>
+      </span>
+    </a>
+
+    <a href="quiz.html" class="quick-action-item">
+      <span class="quick-action-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M6 3h12a2 2 0 0 1 2 2v16H4V5a2 2 0 0 1 2-2Z"/>
+          <path d="M9 8h6m-6 4h6m-6 4h3"/>
+        </svg>
+      </span>
+      <span>
+        <b>Daily quiz</b>
+        <small>Test your understanding</small>
+      </span>
+    </a>
+
+    <a href="day.html" class="quick-action-item">
+      <span class="quick-action-icon">
+        <svg viewBox="0 0 24 24">
+          <rect x="4" y="3" width="16" height="18" rx="2"/>
+          <path d="M8 8h8m-8 4h8m-8 4h5"/>
+        </svg>
+      </span>
+      <span>
+        <b>Today's study</b>
+        <small>Continue your daily reading</small>
+      </span>
+    </a>
+
+    <a href="profile.html" class="quick-action-item">
+      <span class="quick-action-icon">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 21a8 8 0 0 1 16 0"/>
+        </svg>
+      </span>
+      <span>
+        <b>My profile</b>
+        <small>View account settings</small>
+      </span>
+    </a>
+
+  </section>
+
+</div>
+
+<script defer src="../js/verse-background.js"></script>
+<script defer src="../js/features/daily-verse-poster.js?v=20261210-one-card-2"></script>
+<script defer src="../js/features/daily-verse-card.js?v=20261210-admin-study-2"></script>
+<script type="module" src="../js/features/dashboard.js?v=20261212-scroll-reveal-1"></script>
+
+</body>
+</html>

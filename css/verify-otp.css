@@ -1,0 +1,10 @@
+.recovery-card{text-align:center}
+.recovery-card h2{margin:0 0 10px;color:var(--ink);text-align:center}
+.recovery-intro{margin:0 0 18px;color:var(--muted);line-height:1.65;font-size:13px;overflow-wrap:anywhere;text-align:center}
+.recovery-intro strong{color:var(--ink);font-weight:800}
+.recovery-card .form-label{display:block;margin:13px 0 7px;color:var(--ink);font-weight:700;text-align:center}
+.recovery-card .field{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink)}
+.recovery-card .field:focus{outline:none;border-color:var(--blue)}
+#otpMessage{text-align:center}
+.otp-field{text-align:center;font-size:23px!important;font-weight:800;letter-spacing:8px}
+.recovery-card .full-btn{width:100%;min-height:48px;margin-top:18px}

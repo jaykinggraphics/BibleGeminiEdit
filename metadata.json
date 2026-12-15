@@ -1,0 +1,6 @@
+{
+  "name": "Daily Word — 365 Bible Reading",
+  "description": "A 365-day Bible reading journey with daily study, reflections, quizzes, and community.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

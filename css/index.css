@@ -1,0 +1,145 @@
+/* DAILY WORD — HOMEPAGE STYLES */
+:root{color-scheme:light;--blue:#78370f;--blue-dark:#4b210b;--blue-pale:#f2e6d6;--bg:#faf6ee;--surface:#fffdfa;--ink:#26170f;--muted:#74675b;--line:#e8ddd0;--shadow:0 12px 32px rgba(65,35,15,.08);--cream:#faf6ee;--burnt:#873b13;--espresso:#1a0d08;--gold:#d6c59d;--success:#187647;--success-bg:#e4f3e8;--danger:#a64224;--danger-bg:#fae9e2}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1b100b;--surface:#2b1b12;--ink:#fff5e8;--muted:#c7b7a5;--line:#4a3425;--blue-pale:#49301f;--blue:#d6a66d;--blue-dark:#f2d9b7;--shadow:0 12px 32px rgba(0,0,0,.28);--success:#8dd6a5;--success-bg:#203b2b;--danger:#ffb49c;--danger-bg:#48271e}
+*{box-sizing:border-box}html,body{background:var(--bg);color:var(--ink)}body{margin:0;font:14px 'Ranade',sans-serif}html,body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,p,span,label,a,small,strong,em,li,.brand,.eyebrow{font-family:'Ranade',sans-serif!important}a{text-decoration:none;color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.brand{display:flex;align-items:center;justify-content:flex-start;gap:0;color:var(--ink);font:800 19px 'Ranade',sans-serif}.brand img{width:150px;height:58px;object-fit:contain;display:block;flex:none}.brand span,.brand b{display:none!important}
+.public-nav{height:78px;width:100%;max-width:none;margin:0;padding:0 max(25px,calc((100% - 1190px)/2));display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1000;background:rgba(250,246,238,.76);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(120,85,55,.16);box-shadow:0 8px 28px rgba(40,20,8,.07);transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}
+:root[data-theme="dark"] .public-nav{background:rgba(27,16,11,.74);border-bottom-color:rgba(224,190,155,.13);box-shadow:0 8px 28px rgba(0,0,0,.22)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .public-nav{background:var(--bg)}
+}.public-nav .brand{display:flex;align-items:center;justify-content:flex-start;gap:0}.public-nav .brand img{display:block;width:150px;height:58px;max-width:100%;object-fit:contain}.public-nav>div{display:flex;align-items:center;gap:20px}.login-link{font-weight:700;color:var(--ink)}
+.theme-toggle{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);display:grid;place-items:center;font-size:22px}.theme-toggle .sun{display:none}:root[data-theme="dark"] .theme-toggle .sun{display:inline}:root[data-theme="dark"] .theme-toggle .moon{display:none}
+.primary-btn,.secondary-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--burnt);color:#fffaf2;border:0;border-radius:12px;padding:13px 18px;font-weight:800}.secondary-btn{background:var(--blue-pale);color:var(--blue-dark);border:1px solid var(--line)}:root[data-theme="dark"] .secondary-btn{color:var(--ink)}
+.public-main{max-width:1240px;margin:auto;padding:35px 25px 65px}.public-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center;min-height:470px;margin-bottom:25px}.public-copy h1{font:800 clamp(36px,5vw,58px)/1.12 'Ranade',sans-serif;letter-spacing:-1.8px;margin:16px 0}.public-copy>p{font-size:16px;line-height:1.8;color:var(--muted);max-width:590px}.eyebrow{font-size:11px;letter-spacing:1px;color:var(--blue);font-weight:800}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.trust-line{display:flex;gap:9px;flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:12px;font-weight:700}
+.public-image{height:420px;border-radius:28px;overflow:hidden;position:relative;box-shadow:var(--shadow)}.public-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#1a0d0830,transparent 60%)}.public-image img{width:100%;height:100%;object-fit:cover}
+.card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:var(--shadow)}.verse-card blockquote{font:600 15px/1.7 'Ranade',sans-serif;color:var(--ink);margin:12px 0}.verse-card small,.muted{color:var(--muted)}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.public-verse-card .eyebrow{margin-bottom:12px}.section-heading h2,.card h2{font:800 16px 'Ranade',sans-serif;margin:0}.public-verse-card .hero-actions{margin-top:20px}
+.public-features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:45px 0}.public-features>div,.empty-reflections{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow)}.feature-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:var(--blue-pale);color:var(--blue)}.public-features h3{font:800 17px 'Ranade',sans-serif}.public-features p,.public-community p{color:var(--muted);line-height:1.7}
+.public-community{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:35px 0}.public-community h2{font:800 29px 'Ranade',sans-serif}.empty-reflections{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.empty-reflections small{color:var(--muted)}
+.public-footer{border-top:1px solid var(--line);padding:22px max(25px,calc((100% - 1190px)/2));display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.public-footer .brand{display:flex;align-items:center;justify-content:flex-start;gap:0}.public-footer .brand img{display:block;width:150px;height:58px;max-width:100%;object-fit:contain}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .public-features>div,:root[data-theme="dark"] .empty-reflections{background:var(--surface);color:var(--ink);border-color:var(--line)}:root[data-theme="dark"] .muted,:root[data-theme="dark"] .text-muted,:root[data-theme="dark"] .card p{color:var(--muted)}
+
+/* Daily verse poster and interaction area (SVG background rendered by VerseBG) */
+.daily-verse-preview{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:100%;min-height:285px;padding:25px;overflow:hidden;border:0;border-radius:15px;text-align:center;color:#fff;cursor:pointer;background:#1b100b;box-shadow:0 8px 25px rgba(0,0,0,.16)}.daily-verse-preview .vbg-layer svg,.daily-poster-full .vbg-layer svg{width:100%!important;height:100%!important;display:block}.daily-poster-brand{display:flex;justify-content:center;align-items:center;width:100%;margin:0 auto}.daily-poster-brand img{display:block;width:130px;height:52px;object-fit:contain;object-position:center;margin:auto}.daily-poster-label{display:block;margin-top:20px;text-align:center;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.95)}.daily-poster-reference{display:block;margin-top:8px;font-size:14px;font-weight:700;color:#fff;text-align:center}.daily-poster-quote{display:block;max-width:850px;margin:20px auto;font-family:'Ranade',sans-serif!important;font-size:clamp(22px,3vw,34px);font-weight:500;line-height:1.5;color:#fff;text-align:center;overflow-wrap:anywhere}.daily-poster-bottom{margin-top:auto;padding-top:20px}.daily-poster-open-hint{display:none!important}
+.daily-verse-social{display:flex;align-items:center;justify-content:center;gap:25px;padding:14px 8px 4px;margin:0 auto}.daily-verse-social button{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:40px;height:40px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;font-size:21px;transition:color .15s;-webkit-tap-highlight-color:transparent;box-shadow:none!important}.daily-verse-social button:hover{background:transparent;color:var(--blue)}.daily-verse-social button:active{transform:none!important;background:transparent!important}.daily-verse-social button.active{color:#a33b32}.daily-verse-social button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.daily-verse-social button span{font-size:12px;font-variant-numeric:tabular-nums}.daily-verse-more{position:relative}.daily-verse-more-menu{position:absolute;right:0;bottom:48px;z-index:20;display:none;min-width:190px;padding:7px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:0 8px 25px rgba(0,0,0,.14)}.daily-verse-more-menu.show{display:block}.daily-verse-more-menu button{display:block;width:100%;height:auto;padding:11px 12px;border:0;border-radius:8px;text-align:left;font-size:13px;color:var(--ink);background:transparent}.daily-verse-more-menu button:hover{background:var(--blue-pale)}
+.daily-feature-modal{position:fixed;inset:0;z-index:100002;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.68)}.daily-feature-modal.show{display:flex}.daily-feature-panel{position:relative;display:flex;flex-direction:column;width:min(700px,100%);max-height:88vh;overflow:auto;padding:24px;border-radius:18px;background:var(--surface);color:var(--ink)}.daily-feature-panel h2{margin:0 40px 8px 0;font-size:21px}.daily-feature-close{position:absolute;top:12px;right:14px;width:36px;height:36px;border:0;border-radius:50%;background:var(--blue-pale);color:var(--ink);font-size:23px;cursor:pointer}.daily-feature-subtitle{margin:0 0 18px;color:var(--muted);font-size:13px}.daily-feature-content{line-height:1.8;white-space:pre-wrap;color:var(--ink)}.daily-compare-item{padding:15px 0;border-bottom:1px solid var(--line)}.daily-compare-item:last-child{border-bottom:0}.daily-compare-version{display:block;margin-bottom:7px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.daily-comment-form{display:flex;flex-direction:column;gap:10px;margin:16px 0}.daily-comment-form textarea{width:100%;min-height:95px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}.daily-comment{padding:13px 0;border-bottom:1px solid var(--line)}.daily-comment-author{font-weight:700;font-size:13px;color:var(--ink)}.daily-comment-date{margin-left:8px;color:var(--muted);font-size:11px}.daily-comment-text{margin:7px 0 0;white-space:pre-wrap;line-height:1.6;font-size:14px;color:var(--ink)}.daily-chapter-verse{margin:0 0 12px;line-height:1.8}.daily-chapter-verse strong{margin-right:5px;color:var(--muted)}
+.daily-poster-modal{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.88)}.daily-poster-modal.show{display:flex}.daily-poster-modal-content{display:flex;flex-direction:column;align-items:center;width:100%;max-width:460px;max-height:94vh}.daily-poster-full{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:100%;aspect-ratio:4/5;max-height:78vh;padding:30px 25px;overflow:hidden;border-radius:15px;color:#fff;background:#1b100b}.daily-poster-full .daily-poster-brand img{width:145px;height:55px}.daily-poster-full .daily-poster-quote{font-size:clamp(22px,5vw,32px);line-height:1.5;margin:24px auto}.daily-poster-full .daily-poster-reference{font-size:15px}.daily-poster-close{position:absolute;top:10px;right:12px;z-index:2;width:38px;height:38px;border:1px solid rgba(255,255,255,.4);border-radius:50%;color:#fff;background:rgba(0,0,0,.35);font-size:23px;cursor:pointer}.daily-poster-modal-actions{display:flex;gap:10px;width:100%;margin-top:13px}.daily-poster-modal-actions button{flex:1}
+
+/* Comment dialog: list scrolls while composer stays at the bottom */
+.daily-comments-layout{display:flex;flex-direction:column;min-height:0;height:min(62vh,620px)}.daily-comments-layout .daily-comments-list{flex:1 1 auto;min-height:120px;overflow-y:auto;overscroll-behavior:contain;padding:0 4px 12px 0}.daily-comments-layout .daily-comment-form{flex:0 0 auto;position:sticky;bottom:0;margin:10px 0 0;padding:12px 0 0;border-top:1px solid var(--line);background:var(--surface)}.daily-comment-emoji-row{position:relative;display:flex;align-items:center}.daily-emoji-toggle{width:38px;height:36px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:21px}.daily-emoji-tray{position:absolute;left:0;bottom:43px;z-index:5;display:flex;flex-wrap:wrap;gap:5px;width:min(310px,90vw);padding:9px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:0 8px 24px rgba(0,0,0,.16)}.daily-emoji-tray[hidden]{display:none}.daily-emoji-tray button{border:0;background:transparent;border-radius:7px;padding:5px;font-size:21px}.daily-comment-composer-row{display:flex;align-items:flex-end;gap:9px}.daily-comment-composer-row textarea{flex:1;min-width:0;min-height:48px;max-height:120px;resize:vertical}.daily-comment-composer-row .primary-btn{min-height:46px;padding:10px 16px}.daily-comment-header{display:flex;align-items:center;gap:10px}.daily-comment-avatar{flex:none;display:grid;place-items:center;width:38px;height:38px;overflow:hidden;border-radius:50%;background:var(--blue-pale);color:var(--blue);font-weight:700}.daily-comment-avatar img{width:100%;height:100%;object-fit:cover}.daily-comment-details{display:flex;flex-direction:column;gap:2px}.daily-comment-date{margin:0}.daily-comment-like{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:5px 8px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}.daily-comment-like.active{color:var(--blue);font-weight:700}
+:root[data-theme="dark"] .daily-feature-panel{background:#2b1b12;color:#fff5e8}:root[data-theme="dark"] .daily-feature-panel h2,:root[data-theme="dark"] .daily-comment-author,:root[data-theme="dark"] .daily-comment-text{color:#fff5e8}:root[data-theme="dark"] .daily-feature-subtitle,:root[data-theme="dark"] .daily-comment-date{color:#c7b7a5}:root[data-theme="dark"] .daily-comments-layout .daily-comment-form{background:#2b1b12;border-color:#4a3425}:root[data-theme="dark"] .daily-comment-composer-row textarea{background:#1b100b;color:#fff5e8;border-color:#4a3425}:root[data-theme="dark"] .daily-emoji-toggle,:root[data-theme="dark"] .daily-emoji-tray{background:#2b1b12;color:#fff5e8;border-color:#4a3425}:root[data-theme="dark"] .daily-comment-like{color:#c7b7a5}:root[data-theme="dark"] .daily-comment-like.active{color:#f2d9b7}
+@media(max-width:700px){body{font-size:13px}.public-nav{height:68px;padding:0 16px}.public-nav .brand img{width:125px;height:46px}.public-nav>div{gap:13px}.public-nav .primary-btn{padding:10px 12px;font-size:11px}.theme-toggle{width:37px;height:37px}.public-main{padding:20px 15px 40px}.public-hero{grid-template-columns:1fr;gap:22px;min-height:0}.public-copy h1{font-size:37px}.public-copy>p{font-size:14px}.public-image{height:250px;grid-row:1}.hero-actions{display:grid}.hero-actions>*{width:100%}.public-features{grid-template-columns:1fr;gap:11px;margin:30px 0}.public-features>div{padding:19px}.public-community{grid-template-columns:1fr;padding:20px 0}.public-footer{padding:18px 15px;gap:12px}.public-nav .brand img,.public-footer .brand img{width:125px;height:46px}.daily-feature-panel{padding:19px}.daily-comments-layout{height:65vh}.daily-verse-social{gap:19px}.daily-poster-full{padding:25px 19px;max-height:76vh}.daily-poster-full .daily-poster-quote{font-size:22px}}
+@media(max-width:360px){.public-nav .brand img,.public-footer .brand img{width:112px;height:42px}.daily-comment-composer-row{gap:6px}.daily-comment-composer-row .primary-btn{padding:9px 11px}}
+
+/* Verse of the Day actions — clean icons, stacked counts and labels. */
+.daily-verse-social{display:flex!important;align-items:flex-start!important;justify-content:center!important;gap:clamp(22px,5vw,42px)!important;padding:14px 8px 5px!important}
+.daily-verse-action{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;min-width:44px;position:relative}
+.daily-verse-social .daily-verse-action>button{appearance:none!important;-webkit-appearance:none!important;display:flex!important;align-items:center!important;justify-content:center!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;outline:none;background:transparent!important;box-shadow:none!important;color:var(--ink)!important;cursor:pointer;-webkit-tap-highlight-color:transparent!important;transition:none!important}
+.daily-verse-social .daily-verse-action>button:hover,.daily-verse-social .daily-verse-action>button:active,.daily-verse-social .daily-verse-action>button:focus,.daily-verse-social .daily-verse-action>button:focus-visible{background:transparent!important;box-shadow:none!important;outline:none!important;transform:none!important}
+.daily-verse-social .daily-verse-action>button svg{display:block;width:23px!important;height:23px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.9!important}
+.daily-verse-social .daily-verse-action>button.active{color:var(--blue)!important}
+.daily-verse-social .daily-verse-action>button.active svg{fill:currentColor!important}
+.daily-verse-action-count,.daily-verse-action-label{display:block;min-height:15px;color:var(--muted);font-size:11px;line-height:1.2;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+.daily-verse-action-label{font-weight:500}
+:root[data-theme="dark"] .daily-verse-social .daily-verse-action>button{color:#e7c49f!important}
+:root[data-theme="dark"] .daily-verse-social .daily-verse-action>button.active{color:#e7a96c!important}
+:root[data-theme="dark"] .daily-verse-action-count,:root[data-theme="dark"] .daily-verse-action-label{color:#c7b7a5}
+.daily-verse-more{position:relative}
+.daily-verse-more-menu{bottom:58px!important}
+/* FIX: DARK MODE — VERSE MENU AND MODAL CLOSE BUTTONS */
+
+:root[data-theme="dark"] .daily-verse-more-menu {
+    background: #2b1b12 !important;
+    border-color: #6b4b35 !important;
+}
+
+:root[data-theme="dark"] .daily-verse-more-menu button {
+    color: #fff5e8 !important;
+    background: transparent !important;
+}
+
+:root[data-theme="dark"] .daily-verse-more-menu button:hover {
+    color: #ffffff !important;
+    background: #49301f !important;
+}
+
+:root[data-theme="dark"] .daily-feature-close {
+    background: #49301f !important;
+    color: #fff5e8 !important;
+    border: 1px solid #806044 !important;
+}
+
+:root[data-theme="dark"] .daily-feature-close:hover {
+    background: #60432d !important;
+    color: #ffffff !important;
+}
+
+/* Ensure modal text remains readable */
+:root[data-theme="dark"] .daily-feature-panel,
+:root[data-theme="dark"] .daily-feature-panel button {
+    color: #fff5e8;
+}
+
+:root[data-theme="dark"] .daily-feature-panel button {
+    border-color: #6b4b35;
+}
+
+
+/* DAILY WORD — private pre-launch preview presentation */
+.public-verse-card .prelaunch-message{
+  display:block;
+  max-width:720px;
+  margin:12px 0 2px;
+  color:var(--muted);
+  font-size:16px;
+  font-weight:500;
+  line-height:1.75;
+}
+
+/* Keep the illustration in charge: no heavy brown/cream wash over the SVG. */
+.daily-verse-preview,
+.daily-poster-full,
+.daily-poster-dark,
+.daily-poster-light{
+  background-image:linear-gradient(rgba(8,10,14,.06),rgba(8,10,14,.06)),var(--daily-poster-background)!important;
+  background-position:center!important;
+  background-size:cover!important;
+}
+.daily-poster-quote{
+  font-size:clamp(16px,2.1vw,22px)!important;
+  line-height:1.45!important;
+  text-shadow:0 2px 12px rgba(0,0,0,.28);
+}
+.daily-poster-full .daily-poster-quote{
+  font-size:clamp(17px,3vw,22px)!important;
+  line-height:1.45!important;
+}
+
+
+/* Keep the public homepage header visible while the page scrolls. */
+.public-nav{backdrop-filter:saturate(150%) blur(12px)}
+@media(max-width:640px){.public-nav{height:70px;padding:0 14px;gap:10px}.public-nav .brand img{width:116px;height:52px}.public-nav>div{gap:9px}.public-nav .primary-btn,.public-nav .secondary-btn{padding:9px 11px;font-size:12px}.public-nav .theme-toggle{width:36px;height:36px;flex:0 0 36px}}
+
+/* "Read full chapter" / "Compare versions" pop-up sizing now lives in css/daily-verse-poster.css so the homepage and dashboard match. */
+
+
+/* Gentle scroll-reveal motion for page sections */
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
+  will-change: opacity, transform;
+}
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}

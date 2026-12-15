@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#542407"><title>Community — Daily Word</title><link rel="icon" href="../assets/Logo%20Extension.png">
+<script>(function(){var t='light';try{t=localStorage.getItem('dw-theme')==='dark'?'dark':'light';}catch(e){}var r=document.documentElement;r.dataset.theme=t;r.style.colorScheme=t;r.classList.add('dw-hydrating');if(t==='dark'){r.classList.add('dw-logo-pending');document.addEventListener('DOMContentLoaded',function(){var imgs=document.querySelectorAll('[data-theme-logo]');for(var i=0;i<imgs.length;i++){var s=imgs[i].getAttribute('src')||'';if(s.indexOf('logo2.png')!==-1)imgs[i].setAttribute('src',s.replace('logo2.png','logo1.png'));}r.classList.remove('dw-logo-pending');},{once:true});}setTimeout(function(){r.classList.remove('dw-hydrating','dw-logo-pending');},550);})();</script>
+<style>html[data-theme="dark"],html[data-theme="dark"] body{color-scheme:dark;background:var(--bg,#1b100b);color:var(--ink,#fff5e8)}html[data-theme="light"],html[data-theme="light"] body{color-scheme:light;background:var(--bg,#faf6ee);color:var(--ink,#26170f)}html[data-theme="dark"] .sidebar,html[data-theme="dark"] .topbar,html[data-theme="dark"] .bottom-nav,html[data-theme="dark"] .card,html[data-theme="dark"] .stat{background:var(--surface,#2b1b12);color:var(--ink,#fff5e8);border-color:var(--line,#4a3425)}html.dw-hydrating .content,html.dw-hydrating .attendance-scroll-content{opacity:0}html.dw-logo-pending [data-theme-logo]{visibility:hidden}</style>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://rziqsnbvitjjhxqofvrb.supabase.co" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=ranade@300,400,500,700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=ranade@300,400,500,700&display=swap"></noscript>
+<link rel="stylesheet" href="../css/dashboard.css?v=20261210-shared-shell-1">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" data-supabase-library="true" onload="this.dataset.supabaseState='loaded'" onerror="this.dataset.supabaseState='error'"></script>
+<style>
+.main{padding-bottom:110px}
+.content{padding-bottom:120px}
+.bottom-nav{z-index:997}
+.page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.page-heading,.community-compose,.content>.card{width:100%;min-width:0}
+.community-compose,.content>.card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:19px;padding:24px;margin-bottom:18px;box-shadow:var(--shadow)}
+.community-compose{display:grid;gap:13px}
+.community-compose input,.community-compose textarea{width:100%;min-width:0;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:inherit;transition:border-color .16s ease,box-shadow .16s ease}
+.community-compose textarea{min-height:140px;resize:vertical;line-height:1.7}
+.community-compose input:focus,.community-compose textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)}
+.community-compose .primary-btn{justify-self:start}
+.content>.card>.section-heading{margin-bottom:14px}
+.content>.card>.section-heading h2{color:var(--ink)}
+.content>.card .soft-tag{background:var(--blue-pale);color:var(--blue-dark);border-radius:30px;padding:8px 13px;font-weight:750}
+#communityList{display:grid;gap:13px;min-width:0}
+#communityList,.community-entry,.community-author-row,.community-preview{min-width:0;max-width:100%}
+.empty-inline{padding:34px 18px;text-align:center;color:var(--muted);line-height:1.7}
+.community-modal{padding:16px;z-index:1001}
+.community-modal-panel{width:min(680px,100%);max-height:85dvh;overflow:auto;padding:24px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:19px;box-shadow:var(--shadow)}
+.community-auth-gate{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.community-auth-gate[hidden]{display:none!important}
+.bottom-nav[hidden]{display:none!important}
+.community-visitor .community-compose{display:none!important}
+.community-visitor .sidebar-links,.community-visitor .profile-shortcut,.community-visitor .top-avatar,.community-visitor .top-logout{display:none!important}
+.community-compose.community-compose-locked input,.community-compose.community-compose-locked textarea{cursor:pointer}
+.community-auth-gate-backdrop{position:absolute;inset:0;background:rgba(22,13,8,.68);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.community-auth-gate-card{position:relative;width:min(430px,100%);margin:auto;padding:30px 25px;text-align:center;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}
+.community-auth-gate-icon{width:58px;height:58px;margin:0 auto 16px;display:grid;place-items:center;border-radius:14px;background:var(--blue-pale);color:var(--blue);font-size:28px}
+.community-auth-gate-card h2{margin:0 0 10px;font-size:22px}
+.community-auth-gate-card p{margin:0 0 22px;color:var(--muted);line-height:1.65;font-size:14px}
+.community-auth-gate-card .primary-btn,.community-auth-gate-card .secondary-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:10px;text-decoration:none}
+.community-auth-home{display:inline-block;margin-top:18px;color:var(--muted);font-size:13px;text-decoration:none}
+body.community-auth-required{overflow:hidden}
+body.community-auth-required #communityMemberApp{pointer-events:none;user-select:none}
+body.community-auth-required .community-auth-gate{pointer-events:auto}
+@media(max-width:700px){
+  .main{padding-bottom:95px}
+  .content{padding-bottom:120px}
+  .page-heading{align-items:flex-start;flex-direction:column;margin-bottom:18px}
+  .community-compose,.content>.card{padding:17px;border-radius:16px}
+  .community-entry{padding:15px}
+  .community-modal{padding:9px}
+  .community-modal-panel{padding:19px 15px;max-height:90dvh}
+}
+</style></head>
+<body data-page="community"><div class="app-layout" id="communityMemberApp"><aside class="sidebar"><a class="brand" href="../index.html"><img data-theme-logo src="../assets/logo2.png" alt="Daily Word"></a><div class="nav-caption">YOUR SPACE</div><nav class="sidebar-links">
+<a class="nav-link" href="dashboard.html"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg><span>Home</span></a>
+<a class="nav-link" href="study.html"><svg viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 5V18a2 2 0 0 0 2 2h2a5 5 0 0 1 5 1 5 5 0 0 1 5-1h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2a5 5 0 0 0-5 5 5 5 0 0 0-5-5H5a2 2 0 0 0-2 2Z"/></svg><span>Study</span></a>
+<a class="nav-link" href="notes.html"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="13" height="18" rx="2"/><path d="M9 8h7m-7 4h7m-7 4h7"/><path d="M4 6v12"/></svg><span>Notes</span></a>
+<a class="nav-link" href="community.html"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Community</span></a>
+</nav><a class="profile-shortcut" href="profile.html"><span class="avatar-placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><b>My profile</b><small>Account settings</small></span></a></aside><main class="main"><header class="topbar"><a class="top-brand-mobile" href="../index.html"><img data-theme-logo src="../assets/logo2.png" alt="Daily Word"></a><div class="top-title">Community</div><div class="top-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme"><span class="sun">☼</span><span class="moon">☾</span></button><a class="top-avatar" href="profile.html" aria-label="Open profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a><button class="secondary-btn top-logout" id="topLogoutButton" type="button">Log out</button></div></header><section class="content"><div class="page-heading"><div><div class="eyebrow">GROW TOGETHER</div><h1>Community</h1><p>Share what God is teaching you and learn from other readers.</p></div><span class="date-pill">Fellowship in the Word</span></div>
+<section class="card community-compose"><div class="section-heading"><h2>Share a reflection</h2></div><input id="communityReference" type="text" placeholder="Bible reference (e.g. John 10:1–20)"><textarea id="communityContent" rows="4" placeholder="What stood out to you in today's reading?"></textarea><button class="primary-btn" id="publishReflection" type="button">Share reflection</button></section>
+<section class="card"><div class="section-heading"><h2>Community reflections</h2><span class="soft-tag">Shared by readers</span></div><div id="communityList">Loading community reflections...</div></section>
+<div class="community-modal" id="communityReflectionModal"><div class="community-modal-panel" role="dialog" aria-modal="true" aria-label="Community reflection"><button class="community-modal-close" type="button" aria-label="Close">×</button><div class="community-modal-stage" id="communityModalStage"><div id="communityModalCounter" class="community-modal-meta"></div><div class="community-modal-author-row"><b id="communityModalAuthor" class="community-author"></b></div><div id="communityModalText" class="community-modal-content"></div><span id="communityModalReference" class="community-reference"></span><div id="communityModalActions" class="community-actions"></div><div id="communityModalOwnerActions" class="community-modal-owner-actions"></div></div><div class="community-modal-nav"><button id="communityPrev" type="button" class="secondary-btn">← Previous</button><button id="communityNext" type="button" class="secondary-btn">Next →</button></div></div></div></section></main>
+<div class="community-auth-gate" id="communityAuthGate" hidden>
+  <div class="community-auth-gate-backdrop"></div>
+  <section class="community-auth-gate-card" role="dialog" aria-modal="true" aria-labelledby="communityAuthGateTitle">
+    <div class="community-auth-gate-icon" aria-hidden="true">♧</div>
+    <h2 id="communityAuthGateTitle">Join the conversation</h2>
+    <p>The Daily Word Community is available to registered members only. Please log in or create an account to access community reflections and participate in the conversation.</p>
+    <a class="primary-btn" href="../auth/login.html?next=community">Log in</a>
+    <a class="secondary-btn" href="../auth/register.html?next=community">Create account</a>
+    <a class="community-auth-home" href="../index.html">Back to homepage</a>
+  </section>
+</div>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+<a class="bottom-nav-link " href="dashboard.html" ><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg><span>Home</span></a>
+<a class="bottom-nav-link " href="study.html"><svg viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 5V18a2 2 0 0 0 2 2h2a5 5 0 0 1 5 1 5 5 0 0 1 5-1h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2a5 5 0 0 0-5 5 5 5 0 0 0-5-5H5a2 2 0 0 0-2 2Z"/></svg><span>Study</span></a>
+<button class="bottom-plus" id="quickActionsToggle" type="button" aria-label="Open quick actions" aria-expanded="false" aria-controls="quickActionsMenu"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+<a class="bottom-nav-link " href="notes.html"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="13" height="18" rx="2"/><path d="M9 8h7m-7 4h7m-7 4h7"/><path d="M4 6v12"/></svg><span>Notes</span></a>
+<a class="bottom-nav-link active" href="community.html"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Community</span></a>
+</nav>
+<div class="quick-actions-backdrop" id="quickActionsBackdrop" hidden></div>
+<section class="quick-actions-menu" id="quickActionsMenu" aria-label="Quick actions" aria-hidden="true">
+<div class="quick-actions-heading"><h3>Quick actions</h3><button type="button" id="quickActionsClose" aria-label="Close quick actions">&times;</button></div>
+<a href="attendance.html" class="quick-action-item"><span class="quick-action-icon">✓</span><span><b>Attendance</b><small>View your reading consistency</small></span></a>
+<a href="quiz.html" class="quick-action-item"><span class="quick-action-icon">?</span><span><b>Bible quiz</b><small>Test your understanding</small></span></a>
+<a href="day.html" class="quick-action-item"><span class="quick-action-icon">▤</span><span><b>Today's study</b><small>Continue your daily reading</small></span></a>
+<a href="profile.html" class="quick-action-item"><span class="quick-action-icon">●</span><span><b>My profile</b><small>Account settings</small></span></a>
+</section></div><script type="module" src="../js/member-pages/community.js?v=20261215-author-badge-light-dark-5"></script></body></html>

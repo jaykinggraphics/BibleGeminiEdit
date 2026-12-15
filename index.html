@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#542407">
+  <title>Welcome — Daily Word</title>
+  <link rel="icon" href="assets/Logo%20Extension.png">
+  <script>
+    (function () {
+      var t = 'light';
+      try {
+        t = localStorage.getItem('dw-theme') === 'dark' ? 'dark' : 'light';
+      } catch (_) {}
+      var r = document.documentElement;
+      r.dataset.theme = t;
+      r.style.colorScheme = t;
+      r.classList.add('intro-active');
+      if (t === 'dark') {
+        r.classList.add('dw-logo-pending');
+        document.addEventListener('DOMContentLoaded', function () {
+          var imgs = document.querySelectorAll('[data-theme-logo]');
+          for (var i = 0; i < imgs.length; i++) {
+            var s = imgs[i].getAttribute('src') || '';
+            if (s.indexOf('logo2.png') !== -1) imgs[i].setAttribute('src', s.replace('logo2.png', 'logo1.png'));
+          }
+          r.classList.remove('dw-logo-pending');
+        }, { once: true });
+        setTimeout(function () { r.classList.remove('dw-logo-pending'); }, 550);
+      }
+    })();
+  </script>
+  <style>
+    html[data-theme="dark"], html[data-theme="dark"] body, html[data-theme="dark"] .site-intro-splash {
+      color-scheme: dark;
+      background: var(--bg, #1b100b);
+      color: var(--ink, #fff5e8);
+    }
+    html[data-theme="light"], html[data-theme="light"] body, html[data-theme="light"] .site-intro-splash {
+      color-scheme: light;
+      background: var(--bg, #faf6ee);
+      color: var(--ink, #26170f);
+    }
+    html[data-theme="dark"] .public-nav {
+      background: rgba(27, 16, 11, .74);
+      border-bottom-color: rgba(224, 190, 155, .13);
+    }
+    html.dw-logo-pending [data-theme-logo] {
+      visibility: hidden;
+    }
+  </style>
+  <link rel="preconnect" href="https://rziqsnbvitjjhxqofvrb.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preload" as="image" href="assets/365-3d.webp" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=ranade@100,300,400,500,700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=ranade@100,300,400,500,700&display=swap"></noscript>
+  <link rel="stylesheet" href="css/index.css?v=20261214-perf-1">
+  <link rel="stylesheet" href="css/daily-verse-poster.css?v=20261210-one-card-2">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" data-supabase-library="true"></script>
+
+  <style>
+    /* Prevent the old text-based verse card from appearing before the poster. */
+    .public-verse-card[data-verse-loading="true"] > :not(.section-heading) {
+      visibility: hidden !important;
+    }
+
+    /* Critical inline styles for the 3D icon intro splash (first-frame paint). */
+    html.intro-active,
+    html.intro-active body {
+      overflow: hidden;
+    }
+
+    .site-intro-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999999;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #faf6ee;
+      color: #26170f;
+      transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    :root[data-theme="dark"] .site-intro-splash {
+      background: #1b100b;
+      color: #fff5e8;
+    }
+
+    .site-intro-splash.is-leaving {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .site-intro-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      perspective: 1100px;
+    }
+
+    .site-intro-glow {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -62%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(135, 59, 19, 0.24) 0%, rgba(214, 197, 157, 0.14) 44%, transparent 72%);
+      filter: blur(10px);
+      animation: siteIntroGlow 2.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    :root[data-theme="dark"] .site-intro-glow {
+      background: radial-gradient(circle, rgba(214, 166, 109, 0.26) 0%, rgba(135, 59, 19, 0.16) 46%, transparent 72%);
+    }
+
+    .site-intro-orbit {
+      position: relative;
+      width: clamp(112px, 26vw, 144px);
+      height: clamp(112px, 26vw, 144px);
+      display: grid;
+      place-items: center;
+      animation: siteIntroPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .site-intro-ring {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      border-top-color: rgba(135, 59, 19, 0.55);
+      border-right-color: rgba(214, 166, 109, 0.45);
+      pointer-events: none;
+      animation: siteIntroRingSpin 1.8s linear infinite;
+    }
+
+    :root[data-theme="dark"] .site-intro-ring {
+      border-top-color: rgba(214, 166, 109, 0.65);
+      border-right-color: rgba(242, 217, 183, 0.38);
+    }
+
+    .site-intro-spinner {
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      animation: siteIntroRotate3D 1.65s linear infinite;
+      will-change: transform;
+    }
+
+    .site-intro-spinner picture,
+    .site-intro-spinner img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 28px rgba(75, 33, 11, 0.24));
+      backface-visibility: visible;
+    }
+
+    .site-intro-shadow {
+      width: 96px;
+      height: 16px;
+      margin-top: -6px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(65, 30, 10, 0.28) 0%, transparent 72%);
+      filter: blur(3px);
+      animation: siteIntroShadow 1.65s ease-in-out infinite;
+    }
+
+    :root[data-theme="dark"] .site-intro-shadow {
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.52) 0%, transparent 72%);
+    }
+
+    .site-intro-title {
+      font: 700 12px/1.2 'Ranade', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: #78370f;
+      opacity: 0;
+      animation: siteIntroCaption 0.6s ease 0.15s forwards;
+    }
+
+    :root[data-theme="dark"] .site-intro-title {
+      color: #d6a66d;
+    }
+
+    @keyframes siteIntroPopIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.76);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes siteIntroRotate3D {
+      0% {
+        transform: perspective(750px) translateY(0px) rotateY(0deg) rotateX(10deg) rotateZ(0deg);
+      }
+      25% {
+        transform: perspective(750px) translateY(-8px) rotateY(90deg) rotateX(4deg) rotateZ(6deg);
+      }
+      50% {
+        transform: perspective(750px) translateY(-12px) rotateY(180deg) rotateX(-10deg) rotateZ(0deg);
+      }
+      75% {
+        transform: perspective(750px) translateY(-8px) rotateY(270deg) rotateX(-4deg) rotateZ(-6deg);
+      }
+      100% {
+        transform: perspective(750px) translateY(0px) rotateY(360deg) rotateX(10deg) rotateZ(0deg);
+      }
+    }
+
+    @keyframes siteIntroRingSpin {
+      0% {
+        transform: perspective(750px) rotateX(68deg) rotateY(-14deg) rotateZ(0deg);
+      }
+      100% {
+        transform: perspective(750px) rotateX(68deg) rotateY(-14deg) rotateZ(360deg);
+      }
+    }
+
+    @keyframes siteIntroShadow {
+      0%, 100% { opacity: 0.85; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.76); }
+    }
+
+    @keyframes siteIntroGlow {
+      0%, 100% { opacity: 0.78; transform: translate(-50%, -62%) scale(0.96); }
+      50% { opacity: 1; transform: translate(-50%, -62%) scale(1.08); }
+    }
+
+    @keyframes siteIntroCaption {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 0.92; transform: translateY(0); }
+    }
+
+    .site-intro-splash.is-refresh-load .site-intro-spinner {
+      animation-duration: 1.15s;
+    }
+
+    .site-intro-splash.is-refresh-load .site-intro-ring {
+      animation-duration: 1.2s;
+    }
+  </style>
+</head>
+
+<body data-page="landing">
+
+  <div id="siteIntroSplash" class="site-intro-splash" role="status" aria-label="Loading 365 Bible Reading">
+    <div class="site-intro-stage">
+      <div class="site-intro-glow" aria-hidden="true"></div>
+      <div class="site-intro-orbit">
+        <div class="site-intro-ring" aria-hidden="true"></div>
+        <div class="site-intro-spinner">
+          <picture>
+            <source srcset="assets/365-3d.webp" type="image/webp">
+            <img src="assets/365 3D.png" alt="365 Bible Reading" width="144" height="144" decoding="sync" fetchpriority="high">
+          </picture>
+        </div>
+      </div>
+      <div class="site-intro-shadow" aria-hidden="true"></div>
+      <span class="site-intro-title">365 Bible Reading</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var splash = document.getElementById('siteIntroSplash');
+      if (!splash) return;
+
+      var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var isReload = (navEntry && navEntry.type === 'reload') ||
+        (performance.navigation && performance.navigation.type === 1);
+      var hasSeenIntro = false;
+      try {
+        hasSeenIntro = sessionStorage.getItem('dw-intro-seen') === '1';
+      } catch (_) {}
+
+      var isQuickLoad = isReload || hasSeenIntro;
+      if (isQuickLoad) {
+        splash.classList.add('is-refresh-load');
+      } else {
+        try { sessionStorage.setItem('dw-intro-seen', '1'); } catch (_) {}
+      }
+
+      var minDuration = isQuickLoad ? 1400 : 5000;
+      var maxDuration = isQuickLoad ? 1850 : 5500;
+      var startedAt = performance.now();
+      var dismissed = false;
+
+      function dismissSplash() {
+        if (dismissed) return;
+        dismissed = true;
+        document.documentElement.classList.remove('intro-active');
+        splash.classList.add('is-leaving');
+        var clean = function () {
+          if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+        };
+        splash.addEventListener('transitionend', clean, { once: true });
+        setTimeout(clean, 500);
+      }
+
+      var domReady = document.readyState !== 'loading'
+        ? Promise.resolve()
+        : new Promise(function (resolve) {
+            document.addEventListener('DOMContentLoaded', resolve, { once: true });
+          });
+
+      var img = splash.querySelector('img');
+      var imgReady = !img || img.complete
+        ? Promise.resolve()
+        : new Promise(function (resolve) {
+            img.addEventListener('load', resolve, { once: true });
+            img.addEventListener('error', resolve, { once: true });
+            setTimeout(resolve, 450);
+          });
+
+      Promise.all([domReady, imgReady]).then(function () {
+        var elapsed = performance.now() - startedAt;
+        var wait = Math.max(0, minDuration - elapsed);
+        setTimeout(dismissSplash, wait);
+      });
+
+      setTimeout(dismissSplash, maxDuration);
+    })();
+  </script>
+
+  <header class="public-nav">
+    <a class="brand" href="index.html">
+      <img data-theme-logo src="assets/logo2.png" alt="365 Bible Reading">
+    </a>
+
+    <div id="publicAuthActions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">
+        <span class="sun">☼</span>
+        <span class="moon">☾</span>
+      </button>
+
+      <a class="login-link" href="auth/login.html">Log in</a>
+      <a class="primary-btn" href="auth/register.html">Create account</a>
+    </div>
+  </header>
+
+  <main class="public-main">
+
+    <section class="public-hero">
+      <div class="public-copy">
+        <span class="eyebrow">A 365-DAY JOURNEY THROUGH SCRIPTURE</span>
+
+        <h1>Grow deeper in God's Word, one day at a time.</h1>
+
+        <p>
+          Make space for Scripture every day. Read a chapter, understand its message,
+          reflect honestly and grow alongside a community of fellow readers.
+        </p>
+
+        <div class="hero-actions" id="publicHeroAuthActions">
+          <a class="primary-btn" href="auth/register.html">
+            Create your account <span>→</span>
+          </a>
+
+          <a class="secondary-btn" href="auth/login.html">
+            I already have an account
+          </a>
+        </div>
+
+        <div class="trust-line">
+          <span>365 daily readings</span>
+          <span>·</span>
+          <span>Personal reflections</span>
+          <span>·</span>
+          <span>Grow together</span>
+        </div>
+      </div>
+
+      <div class="public-image">
+        <img data-homepage-hero-image alt="An open Bible in warm natural light" fetchpriority="high" decoding="async" style="visibility:hidden">
+      </div>
+    </section>
+
+    <section
+      class="card verse-card public-verse-card"
+      data-verse-loading="true"
+      aria-busy="true"
+    >
+      <div class="section-heading">
+        <h2>Bible Verse of the Day</h2>
+      </div>
+
+      <blockquote id="homeVerseText" hidden></blockquote>
+
+      <div class="verse-reference-box" id="homeVerseReference" hidden></div>
+    </section>
+
+    <section class="public-features">
+
+      <div>
+        <span class="feature-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 5.5A3.5 3.5 0 0 1 6.5 2H12v19H6.5A3.5 3.5 0 0 0 3 24zM21 5.5A3.5 3.5 0 0 0 17.5 2H12v19h5.5a3.5 3.5 0 0 1 3.5 2z"/>
+          </svg>
+        </span>
+        <h3>Daily Bible study</h3>
+        <p>Follow a clear, chapter-by-chapter reading journey through the Bible.</p>
+      </div>
+
+      <div>
+        <span class="feature-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 3h12a2 2 0 0 1 2 2v16H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm3 5h7m-7 4h7m-7 4h5"/>
+          </svg>
+        </span>
+        <h3>Personal notes</h3>
+        <p>Keep your private insights, questions and lessons in one place.</p>
+      </div>
+
+      <div>
+        <span class="feature-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="9" cy="8" r="3.5"/>
+            <path d="M2 21v-2a7 7 0 0 1 14 0v2M16 4.8a3.5 3.5 0 0 1 0 6.4m2 3a5.5 5.5 0 0 1 4 5.3V21"/>
+          </svg>
+        </span>
+        <h3>A growing community</h3>
+        <p>Share encouragement and learn from a community of fellow readers.</p>
+      </div>
+
+    </section>
+
+    <section class="public-community">
+      <div>
+        <span class="eyebrow">GROW TOGETHER</span>
+        <h2>A shared journey through God's Word</h2>
+        <p>
+          Registered members can share reflections and connect with fellow readers.
+          Log in or create an account to explore the community.
+        </p>
+      </div>
+
+      <div class="empty-reflections">
+        <span class="feature-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="9" cy="8" r="3.5"/>
+            <path d="M2 21v-2a7 7 0 0 1 14 0v2M16 4.8a3.5 3.5 0 0 1 0 6.4m2 3a5.5 5.5 0 0 1 4 5.3V21"/>
+          </svg>
+        </span>
+
+        <b>Community reflections</b>
+
+        <div id="communityList">Loading reflections...</div>
+
+        <a class="secondary-btn" href="pages/community.html">
+          Explore community
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="public-footer">
+    <a class="brand" href="index.html">
+      <img data-theme-logo src="assets/logo2.png" alt="365 Bible Reading">
+    </a>
+
+    <span>2027 Bible Study Journey</span>
+  </footer>
+
+  <script defer src="js/verse-background.js?v=20261210-mobile-svg-blob-1"></script>
+  <script defer src="js/features/daily-verse-poster.js?v=20261210-one-card-2"></script>
+  <script defer src="js/features/daily-verse-card.js?v=20261210-admin-study-2"></script>
+  <script type="module" src="js/index.js?v=20261214-perf-1"></script>
+
+</body>
+</html>
